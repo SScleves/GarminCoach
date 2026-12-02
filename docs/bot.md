@@ -18,7 +18,8 @@ One service, `telegram-bot`, does the journal, the coach, meals and golf. It ans
 | `/review` | Three evening questions |
 | `/profile` | Show your profile. `/profile <text>` replaces it |
 | `/golf <round>` | Store a golf round. `/golf delete` removes the last one |
-| *(a photo)* | Meal estimate. With the caption "golf": a scorecard |
+| `/range <numbers per club>` | Store driving-range swing averages. `/range delete` removes the last entry |
+| *(a photo)* | Meal estimate. With the caption "golf": a scorecard. With the caption "range": a range-session screenshot |
 | `/meal <description>` | Meal estimate from text. `/meal delete` removes the last one |
 | `/help` | The command list |
 
@@ -91,7 +92,7 @@ Sent once a day after the first sync that finishes at or after 07:30. At most 6 
 
 ### `/ask`
 
-The model answers with the help of seven fixed functions in `bot/coach_bot/queries.py`:
+The model answers with the help of eight fixed functions in `bot/coach_bot/queries.py`:
 
 | Function | Returns |
 | --- | --- |
@@ -100,6 +101,7 @@ The model answers with the help of seven fixed functions in `bot/coach_bot/queri
 | `get_journal(start, end)` | Per day: behaviours logged yes, logged no, feeling, notes |
 | `get_meals(start, end)` | Meal estimates |
 | `get_golf_rounds(start, end)` | Rounds with that morning's recovery and sleep |
+| `get_range_sessions(start, end)` | Driving-range swing averages per club |
 | `list_behaviors()` | Every behaviour with its yes-day and no-day counts |
 | `behavior_effect(behavior, metric, lag_days)` | Average of a metric on days after a behaviour was logged yes against logged no, with day counts and a `reliable` flag |
 
@@ -174,3 +176,24 @@ A message starting with "golf" or a scorecard photo with the caption "golf" work
 | Scrambling (up and down) | par or better on holes where the green was missed |
 
 **Handicap.** With course rating and slope the bot stores the score differential, `(113 / slope) × (score − course rating)`. From three 18-hole rounds with a differential it estimates a handicap index using the World Handicap System table (for example the lowest 8 of the last 20). It uses gross scores as typed, with no net-double-bogey cap and no playing-conditions adjustment, so it is an estimate and not your official index.
+
+## Driving range
+
+A Garmin watch in driving-range mode shows swing metrics per shot and per club, but Garmin's API does not return them. After a session, send the averages per club:
+
+```
+/range driver: 25 shots, hand speed 62 mph, backswing 10:30, tempo 3.1, plane 45/52, transition 7, wrist top 70 impact 5
+7 iron: 30 shots, hand speed 55, backswing 10:00, tempo 2.9
+```
+
+A message starting with "range" works the same way, as does a screenshot of the session from the Garmin Golf app with the caption "range". Give as many or as few numbers as you like; each club becomes one row in `range_entries`. `/range delete` removes everything saved from the last message.
+
+| Metric | Stored as |
+| --- | --- |
+| Hand speed | Peak value and the unit as you wrote it |
+| Backswing length | Clock position in decimal hours: 10:30 becomes 10.5 |
+| Tempo | Backswing-to-downswing ratio: "3.1:1" becomes 3.1. Optionally the two times in seconds |
+| Swing plane | Backswing angle, downswing angle and transition angle, in degrees |
+| Wrist rotation | Degrees at the top of the backswing and at impact |
+
+Club names are normalised (`7 iron`, `7i` and `Iron 7` all become `7i`; `pitching wedge` becomes `pw`), so one club is one line on the dashboard. Values that cannot be right, such as a tempo of 30, are dropped. Keep one unit for hand speed; the dashboard does not convert.

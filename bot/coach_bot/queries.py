@@ -174,6 +174,15 @@ def get_golf_rounds(start: str, end: str) -> list[dict[str, Any]]:
         "WHERE g.played_on BETWEEN %s AND %s ORDER BY g.played_on", (a, b))
 
 
+def get_range_sessions(start: str, end: str) -> list[dict[str, Any]]:
+    a, b = _range(start, end)
+    return _rows(
+        "SELECT session_date AS date, club, shots, hand_speed, hand_speed_unit, backswing_clock, "
+        "tempo_ratio, plane_backswing_deg, plane_downswing_deg, plane_transition_deg, wrist_top_deg, "
+        "wrist_impact_deg FROM range_entries WHERE session_date BETWEEN %s AND %s "
+        "ORDER BY session_date, club", (a, b))
+
+
 _DATES = {"start": {"type": "string", "description": "First day, YYYY-MM-DD"},
           "end": {"type": "string", "description": "Last day, YYYY-MM-DD"}}
 
@@ -193,6 +202,9 @@ TOOLS = [
     _range_tool("get_meals", "Meal estimates (kcal, protein, carbs, fat). All values are rough estimates."),
     _range_tool("get_golf_rounds", "Golf rounds with score, putts, fairways, greens in regulation, and "
                 "that morning's recovery and the night's sleep."),
+    _range_tool("get_range_sessions", "Driving-range swing averages per club and session: hand speed, "
+                "backswing length as a clock position (10.5 = 10:30), tempo ratio, swing-plane angles, "
+                "wrist rotation."),
     {"name": "list_behaviors", "description": "All journal behaviours logged so far with yes-day and "
      "no-day counts. Call this first when unsure what a behaviour is called.",
      "input_schema": {"type": "object", "properties": {}}},
@@ -209,6 +221,7 @@ TOOLS = [
 
 _FUNCTIONS = {"get_days": get_days, "get_activities": get_activities, "get_journal": get_journal,
               "get_meals": get_meals, "get_golf_rounds": get_golf_rounds,
+              "get_range_sessions": get_range_sessions,
               "list_behaviors": list_behaviors, "behavior_effect": behavior_effect}
 
 

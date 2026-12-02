@@ -20,7 +20,7 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import (Application, CallbackQueryHandler, CommandHandler, ContextTypes,
                           MessageHandler, filters)
 
-from . import coach, config, golf, meals, store, tagger, vocabulary
+from . import coach, config, golf, meals, range as range_mode, store, tagger, vocabulary
 from .dates import entry_date
 
 log = logging.getLogger("coach_bot")
@@ -45,6 +45,8 @@ HELP = (
     "/golf 92 at Rotterdam, par 72, 34 putts, 6/14 fairways, 5 greens, 3 penalties\n"
     "(or a scorecard photo with the caption “golf”)\n"
     "/golf delete  remove the last round\n"
+    "/range driver: hand speed 62, backswing 10:30, tempo 3.1, plane 45/52\n"
+    "(or a screenshot with the caption “range”); /range delete removes the last one\n"
     "A photo of a meal gives a rough calorie estimate. /meal delete removes the last one."
 )
 
@@ -72,6 +74,9 @@ async def on_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         return
     if text.lower().startswith("golf"):
         await handle_golf(update, text)
+        return
+    if text.lower().startswith("range"):
+        await handle_range(update, text)
         return
     ts = msg.date.astimezone(config.TZ)
     store.log_chat("user", "journal", text)
@@ -128,6 +133,34 @@ async def handle_golf(update: Update, text: str, image: bytes | None = None) -> 
     await say(update, "golf", reply)
 
 
+async def handle_range(update: Update, text: str, image: bytes | None = None) -> None:
+    body = text.strip()
+    if body.lower().split()[:2] in (["range", "delete"], ["/range", "delete"]):
+        rows = store.delete_last_range_batch()
+        await say(update, "range", f"Deleted the last range entry ({', '.join(r['club'] for r in rows)}, "
+                  f"{fmt_day(rows[0]['session_date'])})." if rows else "No range entry to delete.")
+        return
+    if image is None and len(body.split()) < 3:
+        await say(update, "range", "Send the averages per club, for example:\n"
+                  "range driver: 25 shots, hand speed 62 mph, backswing 10:30, tempo 3.1, plane 45/52, "
+                  "wrist top 70 impact 5\n7 iron: hand speed 55, backswing 10:00, tempo 2.9\n"
+                  "Or send a screenshot of the session with the caption “range”.")
+        return
+    parsed = await range_mode.parse(body, image)
+    rows = range_mode.to_rows(parsed, entry_date(now_local(), config.DAY_CUTOFF_HOUR), body) if parsed else []
+    if not rows:
+        await say(update, "range", "I could not read any swing numbers from that. Nothing was saved.")
+        return
+    store.add_range_rows(rows)
+    await say(update, "range", f"Range session saved for {fmt_day(rows[0]['session_date'])}:\n" +
+              "\n".join("• " + range_mode.describe(r) for r in rows) +
+              "\nWrong? /range delete removes it.")
+
+
+async def cmd_range(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    await handle_range(update, "range " + update.effective_message.text.partition(" ")[2])
+
+
 async def cmd_golf(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await handle_golf(update, "golf " + " ".join(context.args or []))
 
@@ -139,6 +172,9 @@ async def on_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     image = bytes(await file.download_as_bytearray())
     if caption.lower().startswith("golf"):
         await handle_golf(update, caption, image)
+        return
+    if caption.lower().startswith("range"):
+        await handle_range(update, caption, image)
         return
     ts = msg.date.astimezone(config.TZ)
     est = await meals.estimate(caption, image)
@@ -458,7 +494,7 @@ def main() -> int:
         app.add_handler(CommandHandler("checkin", cmd_checkin, filters=me))
         for name, fn in (("brief", cmd_brief), ("weekly", cmd_weekly), ("ask", cmd_ask),
                          ("patterns", cmd_patterns), ("review", cmd_review), ("profile", cmd_profile),
-                         ("golf", cmd_golf), ("meal", cmd_meal)):
+                         ("golf", cmd_golf), ("range", cmd_range), ("meal", cmd_meal)):
             app.add_handler(CommandHandler(name, fn, filters=me))
         app.add_handler(CallbackQueryHandler(on_button, pattern=r"^(ci\||noop$)"))
         app.add_handler(MessageHandler(me & filters.PHOTO, on_photo))

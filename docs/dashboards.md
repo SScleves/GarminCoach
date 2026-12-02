@@ -2,7 +2,7 @@
 
 Grafana is provisioned entirely from files: the Postgres datasource from `grafana/provisioning/datasources/postgres.yml` and the dashboards from the JSON files in `grafana/dashboards/`. Nothing is configured by hand, and dashboards cannot be saved from the web interface. To change one, edit the JSON; Grafana reloads it within 30 seconds.
 
-All three dashboards are in the "Garmin" folder and link to each other at the top right. Times are shown in the timezone from `TZ`.
+All four dashboards are in the "Garmin" folder and link to each other at the top right. Times are shown in the timezone from `TZ`.
 
 ## Garmin — Daily
 
@@ -50,6 +50,21 @@ Default range: 1 year. Address: `/d/garmin-golf`. Fills up as you log rounds wit
 | You against typical golfers | Your averages over the last 10 rounds next to Shot Scope's published averages for handicaps 0 to 25. The row closest to each of your numbers shows which part of your game is ahead of or behind your scoring |
 | Rounds | Each round with that morning's recovery, the night's sleep and HRV, and the heart rate and duration of the Garmin golf activity of the same day |
 | Score against recovery | Whether you score worse on low-recovery days, once there are enough rounds |
+
+## Garmin — Range
+
+Default range: 1 year. Address: `/d/garmin-range`. Fills up as you log sessions with `/range`. The **Club** selector at the top chooses which clubs are drawn; every chart has one line per club, with the first and latest value in the legend.
+
+| Panel | Shows |
+| --- | --- |
+| Four tiles | Sessions, swings logged, clubs tracked, date of the last session |
+| Hand speed | Peak hand speed per session |
+| Tempo | Backswing-to-downswing ratio. A steady value matters more than the number |
+| Backswing length | Clock position at the top (10.5 = 10:30) |
+| Swing plane | Transition angle, backswing angle and downswing angle, in three charts |
+| Wrist rotation | At the top and at impact |
+| First session against latest | Change per club in hand speed, tempo, backswing length and transition angle |
+| Sessions | Every stored row |
 
 ## Journal marks
 

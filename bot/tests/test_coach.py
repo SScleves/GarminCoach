@@ -112,3 +112,36 @@ def test_handicap_differential_and_index():
     assert golf.handicap_index([20.0, 18.0, 22.0]) == 16.0            # lowest 1, minus 2.0
     assert golf.handicap_index([20.0, 18.0, 22.0, 19.0, 25.0, 21.0]) == 17.5   # lowest 2 avg, minus 1.0
     assert golf.handicap_index([float(x) for x in range(10, 40)]) == 23.5   # last 20: 20..39, lowest 8
+
+
+# ------------------------------------------------------------------------------- range
+
+from coach_bot import range as range_mode  # noqa: E402
+
+
+def test_club_names_are_normalised():
+    names = {"Driver": "driver", "7 iron": "7i", "7i": "7i", "Iron 7": "7i", "3 wood": "3w",
+             "pitching wedge": "pw", "PW": "pw", "sand wedge": "sw", "4 hybrid": "4h",
+             "56 degree": "56deg", "ijzer 8": "8i", "": "unknown"}
+    assert {k: range_mode.club_name(k) for k in names} == names
+
+
+def test_range_rows_keep_only_plausible_numbers():
+    parsed = {"is_range_session": True, "days_ago": 1, "notes": "windy", "clubs": [
+        {"club": "driver", "shots": 25, "hand_speed": 62, "hand_speed_unit": "mph",
+         "backswing_clock": 10.5, "tempo_ratio": 3.1, "plane_backswing_deg": 45,
+         "plane_downswing_deg": 52, "wrist_top_deg": 70, "wrist_impact_deg": 5},
+        {"club": "7 iron", "hand_speed": 900, "tempo_ratio": 2.9},
+        {"club": "putter", "shots": 10}]}
+    rows = range_mode.to_rows(parsed, T, "range ...")
+    assert [r["club"] for r in rows] == ["driver", "7i"]            # putter had no swing numbers
+    assert rows[0]["session_date"] == date(2026, 12, 1) and rows[0]["notes"] == "windy"
+    assert rows[1]["hand_speed"] is None and rows[1]["tempo_ratio"] == 2.9
+    assert range_mode.describe(rows[0]) == (
+        "driver (25 shots): hand speed 62 mph, backswing 10:30, tempo 3.1:1, plane 45°/52°, "
+        "wrist top 70°, impact 5°")
+
+
+def test_range_rejects_text_without_numbers():
+    assert range_mode.to_rows({"is_range_session": False, "clubs": []}, T, "") == []
+    assert range_mode.clock(9.75) == "9:45"

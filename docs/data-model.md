@@ -168,6 +168,10 @@ What the bot sent and what triggered it: `ts`, `role` (`user` / `bot`), `kind` (
 | `index_estimate` | Handicap index estimate after this round |
 | `notes`, `source_text` | |
 
+### `range_entries`
+
+One row per club per driving-range session: `session_date`, `club`, `shots`, `hand_speed`, `hand_speed_unit`, `backswing_clock` (10:30 stored as 10.5), `wrist_top_deg`, `wrist_impact_deg`, `plane_backswing_deg`, `plane_downswing_deg`, `plane_transition_deg`, `tempo_ratio`, `backswing_s`, `downswing_s`, `notes`, `source_text`. Rows saved from the same message share a `batch` number, which is what `/range delete` removes.
+
 ### `golf_benchmarks`
 
 Six rows of typical numbers per handicap level (0, 5, 10, 15, 20, 25) from Shot Scope's "Strokes Gained" ebook, used by the golf dashboard.

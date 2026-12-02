@@ -119,7 +119,7 @@ From now on the bot ignores every other chat.
 
 | Check | Expected |
 | --- | --- |
-| `make test` | `25 passed` for the sync, `23 passed` for the bot |
+| `make test` | `25 passed` for the sync, `26 passed` for the bot |
 | <http://localhost:3001> | Login page; the "Garmin — Daily" dashboard is the home page and shows your history |
 | Send the bot "2 coffees, feeling 4/5" | "Logged for ...: caffeine (2 cups) · feeling 4/5" |
 | `/checkin` | A message with Yes/No buttons |

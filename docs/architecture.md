@@ -118,7 +118,7 @@ sequenceDiagram
     participant A as Anthropic API
     participant D as Postgres
     U->>B: /ask how do I sleep after alcohol?
-    B->>A: question + 7 tool definitions
+    B->>A: question + 8 tool definitions
     loop until the model answers (max 8 rounds)
         A-->>B: tool call, e.g. behavior_effect(alcohol, sleep_hours)
         B->>D: fixed SQL on a read-only connection

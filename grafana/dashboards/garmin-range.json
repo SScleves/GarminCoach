@@ -1,0 +1,838 @@
+{
+ "uid": "garmin-range",
+ "title": "Garmin — Range",
+ "tags": [
+  "garmin"
+ ],
+ "timezone": "Europe/Amsterdam",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "graphTooltip": 1,
+ "refresh": "",
+ "time": {
+  "from": "now-1y",
+  "to": "now"
+ },
+ "links": [
+  {
+   "type": "dashboards",
+   "tags": [
+    "garmin"
+   ],
+   "asDropdown": false,
+   "title": "Garmin",
+   "includeVars": false,
+   "keepTime": false
+  }
+ ],
+ "annotations": {
+  "list": []
+ },
+ "templating": {
+  "list": [
+   {
+    "name": "club",
+    "label": "Club",
+    "type": "query",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "garmin-pg"
+    },
+    "query": "SELECT DISTINCT club FROM range_entries ORDER BY 1",
+    "refresh": 2,
+    "multi": true,
+    "includeAll": true,
+    "current": {
+     "selected": true,
+     "text": [
+      "All"
+     ],
+     "value": [
+      "$__all"
+     ]
+    },
+    "sort": 0,
+    "hide": 0,
+    "options": []
+   }
+  ]
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Range sessions",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT count(DISTINCT session_date) FROM range_entries"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "decimals": 0,
+     "noValue": "–",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Swings logged",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 6,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT sum(shots) FROM range_entries"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "decimals": 0,
+     "noValue": "–",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Clubs tracked",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT count(DISTINCT club) FROM range_entries"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "decimals": 0,
+     "noValue": "–",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Last session",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 18,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT to_char(max(session_date), 'Dy DD Mon YYYY') AS v FROM range_entries"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "decimals": 0,
+     "noValue": "–",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/^v$/",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 5,
+   "type": "timeseries",
+   "title": "Hand speed (peak)",
+   "description": "Peak hand speed per club and session, in the unit your watch shows. Higher means more speed; ideally the peak comes just before impact.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(hand_speed) AS value FROM range_entries WHERE hand_speed IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "showLegend": true,
+     "calcs": [
+      "firstNotNull",
+      "lastNotNull"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 6,
+   "type": "timeseries",
+   "title": "Tempo (backswing : downswing)",
+   "description": "3.0 means the backswing takes three times as long as the downswing. A steady value from session to session matters more than the number itself.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 4,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(tempo_ratio) AS value FROM range_entries WHERE tempo_ratio IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 2,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "showLegend": true,
+     "calcs": [
+      "firstNotNull",
+      "lastNotNull"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 7,
+   "type": "timeseries",
+   "title": "Backswing length (clock position)",
+   "description": "10.5 means the hands reach 10:30 on a clock face at the top. Consistency per club is the aim.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 13,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(backswing_clock) AS value FROM range_entries WHERE backswing_clock IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "showLegend": true,
+     "calcs": [
+      "firstNotNull",
+      "lastNotNull"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "type": "timeseries",
+   "title": "Swing plane: transition angle",
+   "description": "Angle between the backswing plane and the downswing plane.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 13,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(plane_transition_deg) AS value FROM range_entries WHERE plane_transition_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "degree",
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "showLegend": true,
+     "calcs": [
+      "firstNotNull",
+      "lastNotNull"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "type": "timeseries",
+   "title": "Swing plane: backswing",
+   "description": "Angle of the hand path to the ground during the backswing.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 22,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(plane_backswing_deg) AS value FROM range_entries WHERE plane_backswing_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "degree",
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "showLegend": true,
+     "calcs": [
+      "firstNotNull",
+      "lastNotNull"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 10,
+   "type": "timeseries",
+   "title": "Swing plane: downswing",
+   "description": "Angle of the hand path to the ground during the downswing.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 22,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(plane_downswing_deg) AS value FROM range_entries WHERE plane_downswing_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "degree",
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "showLegend": true,
+     "calcs": [
+      "firstNotNull",
+      "lastNotNull"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 11,
+   "type": "timeseries",
+   "title": "Wrist rotation at the top",
+   "description": "Lead-wrist rotation at the top of the backswing.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 31,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(wrist_top_deg) AS value FROM range_entries WHERE wrist_top_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "degree",
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "showLegend": true,
+     "calcs": [
+      "firstNotNull",
+      "lastNotNull"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 12,
+   "type": "timeseries",
+   "title": "Wrist rotation at impact",
+   "description": "Lead-wrist rotation at impact. Compare with the top to see over- or under-rotation.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 31,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(wrist_impact_deg) AS value FROM range_entries WHERE wrist_impact_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "degree",
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "right",
+     "showLegend": true,
+     "calcs": [
+      "firstNotNull",
+      "lastNotNull"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "type": "table",
+   "title": "First session against latest, per club",
+   "description": "Change in each metric between the first and the most recent session in which it was logged.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 40,
+    "w": 24,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "WITH s AS (SELECT session_date, club, avg(hand_speed) hs, avg(tempo_ratio) tr, avg(backswing_clock) bc, avg(plane_transition_deg) pt\n           FROM range_entries WHERE club IN (${club:sqlstring}) GROUP BY session_date, club)\nSELECT club AS \"Club\", count(*) AS \"Sessions\",\n  round(((array_agg(hs ORDER BY session_date DESC) FILTER (WHERE hs IS NOT NULL))[1] - (array_agg(hs ORDER BY session_date) FILTER (WHERE hs IS NOT NULL))[1])::numeric, 1) AS \"Hand speed change\",\n  round(((array_agg(tr ORDER BY session_date DESC) FILTER (WHERE tr IS NOT NULL))[1] - (array_agg(tr ORDER BY session_date) FILTER (WHERE tr IS NOT NULL))[1])::numeric, 2) AS \"Tempo change\",\n  round(((array_agg(bc ORDER BY session_date DESC) FILTER (WHERE bc IS NOT NULL))[1] - (array_agg(bc ORDER BY session_date) FILTER (WHERE bc IS NOT NULL))[1])::numeric, 2) AS \"Backswing change (clock hours)\",\n  round(((array_agg(pt ORDER BY session_date DESC) FILTER (WHERE pt IS NOT NULL))[1] - (array_agg(pt ORDER BY session_date) FILTER (WHERE pt IS NOT NULL))[1])::numeric, 1) AS \"Transition angle change\"\nFROM s GROUP BY club ORDER BY club"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "left"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   }
+  },
+  {
+   "id": 14,
+   "type": "table",
+   "title": "Sessions",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 48,
+    "w": 24,
+    "h": 10
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT session_date AS \"Date\", club AS \"Club\", shots AS \"Shots\", hand_speed AS \"Hand speed\", hand_speed_unit AS \"Unit\",\n  backswing_clock AS \"Backswing (clock)\", tempo_ratio AS \"Tempo\", plane_backswing_deg AS \"Plane back\", plane_downswing_deg AS \"Plane down\",\n  plane_transition_deg AS \"Transition\", wrist_top_deg AS \"Wrist top\", wrist_impact_deg AS \"Wrist impact\", notes AS \"Notes\"\nFROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date ORDER BY session_date DESC, club"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "left"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Date"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "time:YYYY-MM-DD"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   }
+  }
+ ]
+}

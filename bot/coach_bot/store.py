@@ -178,3 +178,25 @@ def golf_differentials() -> list[float]:
         return [float(r["differential"]) for r in c.execute(
             "SELECT differential FROM golf_rounds WHERE differential IS NOT NULL AND holes = 18 "
             "ORDER BY played_on, id")]
+
+
+RANGE_COLUMNS = ("batch", "session_date", "club", "shots", "hand_speed", "hand_speed_unit",
+                 "backswing_clock", "wrist_top_deg", "wrist_impact_deg", "plane_backswing_deg",
+                 "plane_downswing_deg", "plane_transition_deg", "tempo_ratio", "backswing_s",
+                 "downswing_s", "notes", "source_text")
+
+
+def add_range_rows(rows: list[dict]) -> None:
+    cols = ", ".join(RANGE_COLUMNS)
+    vals = ", ".join(f"%({k})s" for k in RANGE_COLUMNS)
+    with _conn() as c:
+        batch = c.execute("SELECT nextval('range_batch_seq') AS b").fetchone()["b"]
+        with c.cursor() as cur:
+            cur.executemany(f"INSERT INTO range_entries ({cols}) VALUES ({vals})",
+                            [{**r, "batch": batch} for r in rows])
+
+
+def delete_last_range_batch() -> list[dict]:
+    with _conn() as c:
+        return c.execute("DELETE FROM range_entries WHERE batch = (SELECT max(batch) FROM range_entries) "
+                         "RETURNING session_date, club").fetchall()

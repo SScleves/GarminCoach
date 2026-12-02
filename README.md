@@ -10,7 +10,7 @@ It is for one person and runs with Docker Compose on a laptop or home server.
 | --- | --- |
 | A year of Garmin history in your own Postgres database | `garmin-sync` pulls from Garmin's official Personal API every morning and every 3 hours |
 | Recovery (0–100), strain (0–21) and a load ratio per day | Computed from your own 30-day baselines, not population norms |
-| Dashboards for daily metrics, recovery and golf | Grafana, provisioned from files in this repo |
+| Dashboards for daily metrics, recovery, golf rounds and driving-range progress | Grafana, provisioned from files in this repo |
 | A journal you write in Telegram | Free text is turned into tags; a morning check-in asks yes/no questions with buttons |
 | A morning brief, a weekly review and `/ask` | The coach words facts taken from the database; it cannot invent numbers or write SQL |
 | Short coaching replies, meal estimates and golf rounds | Optional extras in the same bot |
@@ -80,6 +80,7 @@ Then open <http://localhost:3001> and send your bot a message.
 | `/brief`, `/weekly`, `/ask <question>`, `/patterns` | The coach |
 | `/review`, `/profile <text>` | Evening questions; background about your goals |
 | `/golf 92, par 72, 34 putts, 6/14 fairways` | Store a golf round |
+| `/range driver: hand speed 62, backswing 10:30, tempo 3.1` | Store driving-range swing averages per club |
 | A photo | Rough calorie estimate for a meal (caption "golf" for a scorecard) |
 
 **Terminal**
@@ -105,7 +106,7 @@ Then open <http://localhost:3001> and send your bot a message.
 | [docs/data-model.md](docs/data-model.md) | Every table and view, with an entity diagram |
 | [docs/scoring.md](docs/scoring.md) | Recovery, strain and load ratio formulas, and how to tune them |
 | [docs/bot.md](docs/bot.md) | Journal, tagging vocabulary, check-in, coach, coaching replies, meals, golf |
-| [docs/dashboards.md](docs/dashboards.md) | The three dashboards, panel by panel |
+| [docs/dashboards.md](docs/dashboards.md) | The four dashboards, panel by panel |
 | [docs/operations.md](docs/operations.md) | Backups, key rotation, updating, troubleshooting |
 | [docs/privacy.md](docs/privacy.md) | What is stored where and what leaves the machine |
 | [SPEC.md](SPEC.md) | The original build specification |
@@ -122,10 +123,11 @@ sync/garmin_sync/         api.py (auth, retry, chunking), sync.py, transform.py,
 sync/tests/
 bot/coach_bot/            main.py (Telegram handlers, scheduled jobs), tagger.py,
                           vocabulary.py, dates.py, store.py, coach.py, queries.py,
-                          golf.py, meals.py
+                          golf.py, range.py, meals.py
 bot/tests/
 grafana/provisioning/     datasource and dashboard provider
-grafana/dashboards/       garmin-daily.json, garmin-recovery.json, garmin-golf.json
+grafana/dashboards/       garmin-daily.json, garmin-recovery.json, garmin-golf.json,
+                          garmin-range.json
 docs/                     the documents listed above
 data/                     probe output, backups, values.yaml (gitignored)
 ```
