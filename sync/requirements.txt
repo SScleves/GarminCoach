@@ -1,0 +1,4 @@
+garmin-connect-personal-api-python==1.1.0
+psycopg[binary]>=3.2,<4
+APScheduler>=3.10,<4
+tzdata

@@ -1,0 +1,846 @@
+{
+ "uid": "garmin-recovery",
+ "title": "Garmin — Recovery",
+ "tags": [
+  "garmin"
+ ],
+ "timezone": "Europe/Amsterdam",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "graphTooltip": 1,
+ "refresh": "",
+ "time": {
+  "from": "now-90d",
+  "to": "now"
+ },
+ "links": [
+  {
+   "type": "dashboards",
+   "tags": [
+    "garmin"
+   ],
+   "asDropdown": false,
+   "title": "Garmin",
+   "includeVars": false,
+   "keepTime": true
+  }
+ ],
+ "annotations": {
+  "list": [
+   {
+    "name": "Journal",
+    "datasource": {
+     "type": "grafana-postgresql-datasource",
+     "uid": "garmin-pg"
+    },
+    "enable": true,
+    "hide": false,
+    "iconColor": "#B877D9",
+    "target": {
+     "refId": "Anno",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (entry_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time,\n  string_agg(CASE WHEN source = 'checkin' THEN 'check-in' ELSE text END, ' | ' ORDER BY ts) AS text,\n  (SELECT string_agg(b.behavior || CASE WHEN b.amount IS NOT NULL THEN ' ' || trim(to_char(b.amount, 'FM990.#'), '.') ELSE '' END, ',' ORDER BY b.behavior)\n     FROM journal_behaviors b WHERE b.entry_date = e.entry_date AND b.present) AS tags\nFROM journal_entries e\nWHERE entry_date BETWEEN $__timeFrom()::date AND $__timeTo()::date\nGROUP BY entry_date\nHAVING bool_or(source = 'text') OR EXISTS (SELECT 1 FROM journal_behaviors b WHERE b.entry_date = e.entry_date AND b.present)"
+    },
+    "filter": {
+     "exclude": false,
+     "ids": [
+      7,
+      9
+     ]
+    }
+   }
+  ]
+ },
+ "templating": {
+  "list": []
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "gauge",
+   "title": "Recovery today",
+   "description": "0-100 from last night's HRV, resting HR and sleep, each compared with your own baseline. Green 67+, yellow 34-66, red 33 or lower. Empty when the watch was not worn last night or has not synced yet.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 8,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT recovery FROM daily_scores WHERE date = (now() AT TIME ZONE 'Europe/Amsterdam')::date AND recovery IS NOT NULL"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "min": 0,
+     "max": 100,
+     "noValue": "no score today",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#E02F44",
+        "value": null
+       },
+       {
+        "color": "#F2CC0C",
+        "value": 34
+       },
+       {
+        "color": "#56A64B",
+        "value": 67
+       }
+      ]
+     },
+     "color": {
+      "mode": "thresholds"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "showThresholdLabels": false,
+    "showThresholdMarkers": true
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Strain today",
+   "description": "0-21, logarithmic. From minutes in each heart-rate zone during activities, plus steps. Grows during the day.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 0,
+    "w": 4,
+    "h": 5
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT strain FROM daily_scores WHERE date = (now() AT TIME ZONE 'Europe/Amsterdam')::date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "min": 0,
+     "max": 21,
+     "decimals": 1,
+     "noValue": "no data",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#5794F2"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Strain yesterday",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 4,
+    "h": 5
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT strain FROM daily_scores WHERE date = (now() AT TIME ZONE 'Europe/Amsterdam')::date - 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "min": 0,
+     "max": 21,
+     "decimals": 1,
+     "noValue": "no data",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#5794F2"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Load ratio (7 days / 28 days)",
+   "description": "Latest value. 0.8-1.3 is the usual safe range. Above 1.5 means load is rising fast; below 0.8 means you are doing less than usual.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 0,
+    "w": 4,
+    "h": 5
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT acwr FROM daily_scores WHERE acwr IS NOT NULL ORDER BY date DESC LIMIT 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "decimals": 2,
+     "noValue": "not enough days",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#8e8e8e",
+        "value": null
+       },
+       {
+        "color": "#56A64B",
+        "value": 0.8
+       },
+       {
+        "color": "#F2CC0C",
+        "value": 1.3
+       },
+       {
+        "color": "#E02F44",
+        "value": 1.5
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "Last scored night",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 20,
+    "y": 0,
+    "w": 4,
+    "h": 5
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT to_char(date,'Dy DD Mon') || ': ' || recovery AS v FROM daily_scores WHERE recovery IS NOT NULL ORDER BY date DESC LIMIT 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/^v$/",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 6,
+   "type": "table",
+   "title": "What is behind the latest score",
+   "description": "Usual = your own average over the baseline window before that night. A 90-day window means the last 30 days had fewer than 14 nights with data.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 5,
+    "w": 16,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT to_char(s.date,'Dy DD Mon') AS \"Night ending\",\n  h.hrv_overnight_avg || ' ms (usual ' || round(s.hrv_baseline::numeric) || ')' AS \"HRV\",\n  h.resting_hr || ' bpm (usual ' || round(s.rhr_baseline::numeric) || ')' AS \"Resting HR\",\n  to_char(h.sleep_duration_min/60.0,'FM90.0') || ' h (usual ' || to_char(s.sleep_baseline_min/60.0,'FM90.0') || ')' AS \"Sleep\",\n  s.recovery_method AS \"Inputs used\", s.baseline_days || ' days' AS \"Baseline window\"\nFROM daily_scores s JOIN daily_health h USING (date)\nWHERE s.recovery IS NOT NULL ORDER BY s.date DESC LIMIT 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "left"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "md"
+   }
+  },
+  {
+   "id": 7,
+   "type": "timeseries",
+   "title": "Recovery and strain",
+   "description": "Bars: recovery, coloured by band. Line: strain on the right axis. Days without a bar had no overnight data.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 9,
+    "w": 24,
+    "h": 10
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (date::timestamp AT TIME ZONE 'Europe/Amsterdam') AS time, recovery AS \"Recovery\", strain AS \"Strain\" FROM daily_scores WHERE date BETWEEN $__timeFrom()::date AND $__timeTo()::date ORDER BY date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "spanNulls": false
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Recovery"
+      },
+      "properties": [
+       {
+        "id": "custom.drawStyle",
+        "value": "bars"
+       },
+       {
+        "id": "custom.fillOpacity",
+        "value": 80
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 0
+       },
+       {
+        "id": "custom.barWidthFactor",
+        "value": 0.7
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#E02F44",
+           "value": null
+          },
+          {
+           "color": "#F2CC0C",
+           "value": 34
+          },
+          {
+           "color": "#56A64B",
+           "value": 67
+          }
+         ]
+        }
+       },
+       {
+        "id": "custom.gradientMode",
+        "value": "scheme"
+       },
+       {
+        "id": "min",
+        "value": 0
+       },
+       {
+        "id": "max",
+        "value": 100
+       },
+       {
+        "id": "custom.axisLabel",
+        "value": "Recovery (0-100)"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Strain"
+      },
+      "properties": [
+       {
+        "id": "custom.drawStyle",
+        "value": "line"
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 2
+       },
+       {
+        "id": "custom.showPoints",
+        "value": "always"
+       },
+       {
+        "id": "custom.pointSize",
+        "value": 4
+       },
+       {
+        "id": "custom.spanNulls",
+        "value": 259200000
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#5794F2"
+        }
+       },
+       {
+        "id": "custom.axisPlacement",
+        "value": "right"
+       },
+       {
+        "id": "min",
+        "value": 0
+       },
+       {
+        "id": "max",
+        "value": 21
+       },
+       {
+        "id": "decimals",
+        "value": 1
+       },
+       {
+        "id": "custom.axisLabel",
+        "value": "Strain (0-21)"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "type": "timeseries",
+   "title": "Load ratio (ACWR): 7-day strain / 28-day strain",
+   "description": "Green area: 0.8-1.3, the safe zone. Red area: above 1.5.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 19,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (date::timestamp AT TIME ZONE 'Europe/Amsterdam') AS time, acwr AS \"Load ratio\" FROM daily_scores WHERE date BETWEEN $__timeFrom()::date AND $__timeTo()::date ORDER BY date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "decimals": 2,
+     "min": 0,
+     "max": 2.2,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#5794F2"
+     },
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "auto",
+      "pointSize": 4,
+      "spanNulls": 259200000,
+      "thresholdsStyle": {
+       "mode": "area"
+      }
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       },
+       {
+        "color": "#56A64B",
+        "value": 0.8
+       },
+       {
+        "color": "transparent",
+        "value": 1.3
+       },
+       {
+        "color": "#E02F44",
+        "value": 1.5
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "type": "timeseries",
+   "title": "Recovery inputs (standard deviations from your baseline)",
+   "description": "Above 0 is better than your usual, below 0 is worse. Resting HR is inverted so that up is good for all three. HRV counts for half the score.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 19,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (date::timestamp AT TIME ZONE 'Europe/Amsterdam') AS time, z_hrv AS \"HRV\", z_rhr AS \"Resting HR (inverted)\", z_sleep AS \"Sleep\" FROM daily_scores WHERE date BETWEEN $__timeFrom()::date AND $__timeTo()::date ORDER BY date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "decimals": 2,
+     "min": -3,
+     "max": 3,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 4,
+      "spanNulls": 259200000
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "HRV"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3274D9"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Resting HR (inverted)"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF9830"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Sleep"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#B877D9"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 10,
+   "type": "timeseries",
+   "title": "Strain per day",
+   "description": "Daily strain. Dark bars are days with at least one recorded activity (heart-rate zones). Light bars are days with steps only.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 28,
+    "w": 24,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (date::timestamp AT TIME ZONE 'Europe/Amsterdam') AS time, CASE WHEN strain_method = 'steps_only' THEN NULL ELSE strain END AS \"Days with a recorded activity\",\n  CASE WHEN strain_method = 'steps_only' THEN strain END AS \"Steps only\" FROM daily_scores WHERE date BETWEEN $__timeFrom()::date AND $__timeTo()::date ORDER BY date"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "min": 0,
+     "max": 21,
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "bars",
+      "fillOpacity": 80,
+      "lineWidth": 0,
+      "barWidthFactor": 0.7,
+      "stacking": {
+       "mode": "normal",
+       "group": "A"
+      }
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Days with a recorded activity"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3274D9"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Steps only"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#8AB8FF"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,856 @@
+{
+ "uid": "garmin-golf",
+ "title": "Garmin — Golf",
+ "tags": [
+  "garmin"
+ ],
+ "timezone": "Europe/Amsterdam",
+ "schemaVersion": 39,
+ "version": 1,
+ "editable": true,
+ "graphTooltip": 1,
+ "refresh": "",
+ "time": {
+  "from": "now-1y",
+  "to": "now"
+ },
+ "links": [
+  {
+   "type": "dashboards",
+   "tags": [
+    "garmin"
+   ],
+   "asDropdown": false,
+   "title": "Garmin",
+   "includeVars": false,
+   "keepTime": true
+  }
+ ],
+ "annotations": {
+  "list": []
+ },
+ "templating": {
+  "list": []
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Rounds logged",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT count(*) FROM golf_rounds"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "noValue": "–",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Score to par per 18 (last 5)",
+   "description": "9-hole rounds are doubled.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 4,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT avg((score - par) * 18.0 / holes) FROM (SELECT * FROM golf_rounds ORDER BY played_on DESC, id DESC LIMIT 5) r WHERE par IS NOT NULL"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 1,
+     "noValue": "–",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "Handicap index estimate",
+   "description": "World Handicap System table applied to your 18-hole rounds that have a course rating and slope. Needs 3 such rounds. Uses gross scores, so it is an estimate, not your official index.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT index_estimate FROM golf_rounds WHERE index_estimate IS NOT NULL ORDER BY played_on DESC, id DESC LIMIT 1"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 1,
+     "noValue": "–",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "Putts per 18 (last 5)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT avg(putts * 18.0 / holes) FROM (SELECT * FROM golf_rounds ORDER BY played_on DESC, id DESC LIMIT 5) r"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 1,
+     "noValue": "–",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "Greens in regulation (last 5)",
+   "description": "",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT sum(greens_in_reg)::float / nullif(sum(holes) FILTER (WHERE greens_in_reg IS NOT NULL), 0) FROM (SELECT * FROM golf_rounds ORDER BY played_on DESC, id DESC LIMIT 5) r"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "decimals": 0,
+     "noValue": "–",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 6,
+   "type": "stat",
+   "title": "Fairways hit (last 5)",
+   "description": "Needs both numbers, e.g. 6/14.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 20,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT sum(fairways_hit)::float / nullif(sum(fairways_possible), 0) FROM (SELECT * FROM golf_rounds ORDER BY played_on DESC, id DESC LIMIT 5) r"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "decimals": 0,
+     "noValue": "–",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "text"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value"
+   }
+  },
+  {
+   "id": 7,
+   "type": "timeseries",
+   "title": "Score to par per 18 holes",
+   "description": "Lower is better. 9-hole rounds are doubled.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (played_on::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, (score - par) * 18.0 / holes AS \"Score to par\", avg((score - par) * 18.0 / holes) OVER (ORDER BY played_on, id ROWS BETWEEN 4 PRECEDING AND CURRENT ROW) AS \"Average of last 5\" FROM golf_rounds WHERE par IS NOT NULL AND played_on BETWEEN $__timeFrom()::date AND $__timeTo()::date ORDER BY played_on, id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Score to par"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#8AB8FF"
+        }
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Average of last 5"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3274D9"
+        }
+       },
+       {
+        "id": "custom.showPoints",
+        "value": "never"
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 3
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "type": "timeseries",
+   "title": "Greens in regulation and fairways hit",
+   "description": "Greens in regulation separates handicap levels far more than fairways do.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 4,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (played_on::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, greens_in_reg::float / holes AS \"Greens in regulation\", fairways_hit::float / nullif(fairways_possible, 0) AS \"Fairways hit\" FROM golf_rounds WHERE played_on BETWEEN $__timeFrom()::date AND $__timeTo()::date ORDER BY played_on, id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit",
+     "min": 0,
+     "max": 1,
+     "decimals": 0,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Greens in regulation"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#56A64B"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Fairways hit"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF9830"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "type": "timeseries",
+   "title": "Putts, three-putts and penalties per 18",
+   "description": "Putts on the left axis; three-putts and penalties on the right.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 13,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (played_on::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, putts * 18.0 / holes AS \"Putts\", three_putts * 18.0 / holes AS \"Three-putts\", penalties * 18.0 / holes AS \"Penalty strokes\" FROM golf_rounds WHERE played_on BETWEEN $__timeFrom()::date AND $__timeTo()::date ORDER BY played_on, id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "decimals": 1,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Putts"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#B877D9"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Three-putts"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#F2CC0C"
+        }
+       },
+       {
+        "id": "custom.axisPlacement",
+        "value": "right"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Penalty strokes"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#E02F44"
+        }
+       },
+       {
+        "id": "custom.axisPlacement",
+        "value": "right"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  },
+  {
+   "id": 10,
+   "type": "table",
+   "title": "You against typical golfers at each handicap (your last 10 rounds)",
+   "description": "Benchmark rows: Shot Scope's published averages per handicap level (about 2020), per 18 holes. Find the row closest to each of your numbers to see which part of your game is ahead of or behind your scoring.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 13,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "WITH me AS (\n  SELECT avg((score - par) * 18.0 / holes) AS to_par, 100.0 * sum(fairways_hit) / nullif(sum(fairways_possible), 0) AS fw,\n         100.0 * sum(greens_in_reg) / nullif(sum(holes) FILTER (WHERE greens_in_reg IS NOT NULL), 0) AS gir,\n         100.0 * sum(up_and_downs) / nullif(sum(up_and_down_tries), 0) AS ud,\n         avg(putts * 18.0 / holes) AS putts, avg(penalties * 18.0 / holes) AS pen\n  FROM (SELECT * FROM golf_rounds ORDER BY played_on DESC, id DESC LIMIT 10) r)\nSELECT 'You' AS \"Handicap\", round(to_par::numeric, 1) AS \"Score to par\", round(fw::numeric) AS \"Fairways %\", round(gir::numeric) AS \"Greens in reg %\",\n       round(ud::numeric) AS \"Up and down %\", round(putts::numeric, 1) AS \"Putts\", round(pen::numeric, 1) AS \"Penalties\", -1 AS sort FROM me\nUNION ALL\nSELECT handicap::text, score_to_par, fairways_pct, gir_pct, up_and_down_pct, putts, penalties, handicap FROM golf_benchmarks\nORDER BY sort"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "left"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "sort"
+      },
+      "properties": [
+       {
+        "id": "custom.hidden",
+        "value": true
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   }
+  },
+  {
+   "id": 11,
+   "type": "table",
+   "title": "Rounds, with how you slept and recovered",
+   "description": "Recovery, sleep and HRV are from the morning of the round. Heart rate and duration come from the Garmin golf activity of the same day, when there is one.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 22,
+    "w": 24,
+    "h": 10
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "table",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT g.played_on AS \"Date\", g.course AS \"Course\", g.holes AS \"Holes\", g.score AS \"Score\", g.score - g.par AS \"To par\",\n  g.putts AS \"Putts\", g.fairways_hit || '/' || g.fairways_possible AS \"Fairways\", g.greens_in_reg AS \"Greens\", g.penalties AS \"Penalties\",\n  g.differential AS \"Differential\", s.recovery AS \"Recovery that morning\", round(h.sleep_duration_min / 60.0, 1) AS \"Sleep (h)\",\n  h.hrv_overnight_avg AS \"HRV\", round(a.avg_hr) AS \"Avg HR in round\", round(a.duration_s / 60) AS \"Minutes\", g.notes AS \"Notes\"\nFROM golf_rounds g\nLEFT JOIN daily_scores s ON s.date = g.played_on\nLEFT JOIN daily_health h ON h.date = g.played_on\nLEFT JOIN LATERAL (SELECT avg_hr, duration_s FROM activities WHERE type = 'golf' AND (start_time AT TIME ZONE 'Europe/Amsterdam')::date = g.played_on ORDER BY duration_s DESC LIMIT 1) a ON true\nWHERE g.played_on BETWEEN $__timeFrom()::date AND $__timeTo()::date\nORDER BY g.played_on DESC, g.id DESC"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "left"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Date"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "time:YYYY-MM-DD"
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   }
+  },
+  {
+   "id": 12,
+   "type": "timeseries",
+   "title": "Score to par against that morning's recovery",
+   "description": "With enough rounds this shows whether you score worse on low-recovery days.",
+   "datasource": {
+    "type": "grafana-postgresql-datasource",
+    "uid": "garmin-pg"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 32,
+    "w": 24,
+    "h": 8
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "grafana-postgresql-datasource",
+      "uid": "garmin-pg"
+     },
+     "refId": "A",
+     "format": "time_series",
+     "rawQuery": true,
+     "editorMode": "code",
+     "rawSql": "SELECT (played_on::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, (g.score - g.par) * 18.0 / g.holes AS \"Score to par\", s.recovery AS \"Recovery\" FROM golf_rounds g LEFT JOIN daily_scores s ON s.date = g.played_on WHERE g.par IS NOT NULL AND played_on BETWEEN $__timeFrom()::date AND $__timeTo()::date ORDER BY played_on, g.id"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "showPoints": "always",
+      "pointSize": 7,
+      "spanNulls": true
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Score to par"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3274D9"
+        }
+       },
+       {
+        "id": "decimals",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Recovery"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#56A64B"
+        }
+       },
+       {
+        "id": "custom.axisPlacement",
+        "value": "right"
+       },
+       {
+        "id": "min",
+        "value": 0
+       },
+       {
+        "id": "max",
+        "value": 100
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "legend": {
+     "displayMode": "list",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   }
+  }
+ ]
+}
