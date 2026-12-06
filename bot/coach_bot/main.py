@@ -209,6 +209,31 @@ async def on_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
               f"{total['protein_g']} g protein.")
 
 
+async def on_document(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """A file sent to the bot. A CSV or text export of a range session is read as one."""
+    msg = update.effective_message
+    doc = msg.document
+    name = (doc.file_name or "").lower()
+    if not name.endswith((".csv", ".txt", ".tsv")) or (doc.file_size or 0) > 2_000_000:
+        await say(update, "range", "I can read a CSV export of a range session (up to 2 MB). "
+                  "I did not read this file, and nothing was saved.")
+        return
+    file = await doc.get_file()
+    text = bytes(await file.download_as_bytearray()).decode("utf-8-sig", errors="replace")
+    store.log_chat("user", "range-csv", f"{doc.file_name}\n{text[:200000]}")
+    rows = range_mode.from_csv(text)
+    if rows:
+        store.replace_range_rows(rows, range_mode.CSV_NOTE)
+        days = sorted({r["session_date"] for r in rows})
+        await say(update, "range", f"Range session saved from the CSV ({sum(r['shots'] for r in rows)} "
+                  f"swings, {', '.join(fmt_day(d) for d in days)}). Averages per club:\n" +
+                  "\n".join("• " + range_mode.describe(r) for r in rows) +
+                  "\nSending the same file again replaces these, it does not double them.")
+        return
+    await context.bot.send_chat_action(config.ALLOWED_CHAT_ID, "typing")
+    await handle_range(update, "range\n" + text[:60000])
+
+
 async def cmd_meal(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     args = context.args or []
     if args[:1] == ["delete"]:
@@ -527,6 +552,7 @@ def main() -> int:
             app.add_handler(CommandHandler(name, fn, filters=me))
         app.add_handler(CallbackQueryHandler(on_button, pattern=r"^(ci\||noop$)"))
         app.add_handler(MessageHandler(me & filters.PHOTO, on_photo))
+        app.add_handler(MessageHandler(me & filters.Document.ALL, on_document))
         app.add_handler(MessageHandler(me & filters.TEXT & ~filters.COMMAND, on_text))
         app.job_queue.run_repeating(tick, interval=300, first=15)
         log.info("Bot started for one chat; check-in at %s", config.CHECKIN_TIME.strftime("%H:%M"))

@@ -196,6 +196,15 @@ def add_range_rows(rows: list[dict]) -> None:
                             [{**r, "batch": batch} for r in rows])
 
 
+def replace_range_rows(rows: list[dict], note: str) -> None:
+    """Store rows from a file export; sending the same file again replaces, not doubles."""
+    with _conn() as c:
+        for r in rows:
+            c.execute("DELETE FROM range_entries WHERE session_date = %s AND club = %s AND notes = %s",
+                      (r["session_date"], r["club"], note))
+    add_range_rows(rows)
+
+
 def delete_last_range_batch() -> list[dict]:
     with _conn() as c:
         return c.execute("DELETE FROM range_entries WHERE batch = (SELECT max(batch) FROM range_entries) "

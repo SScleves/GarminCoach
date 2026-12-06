@@ -86,3 +86,9 @@ services:
 volumes:
   pgdata:
   grafana:
+
+# A fixed network name. The old automatic one (garmin-coach_default) was left with a stale
+# entry when the NAS disk filled up on 6 Dec 2026, and Docker refused to reuse it.
+networks:
+  default:
+    name: garmin-coach_net

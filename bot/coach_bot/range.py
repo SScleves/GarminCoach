@@ -8,10 +8,12 @@ session, one club per line or all in one message.
 from __future__ import annotations
 
 import base64
+import csv
+import io
 import json
 import logging
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
 
 import anthropic
@@ -175,3 +177,61 @@ def describe(row: dict[str, Any]) -> str:
         parts.append("wrist " + ", ".join(f"{label} {float(v):g}°" for label, v in (("top", top), ("impact", imp)) if v is not None))
     shots = f" ({row['shots']} shots)" if row.get("shots") else ""
     return f"{row['club']}{shots}: " + ", ".join(parts)
+
+
+# ------------------------------------------------------------ Garmin Golf CSV export
+
+CSV_NOTE = "Garmin Golf CSV"
+# CSV column -> range_entries column. One CSV row is one swing; a club's row is the mean.
+_CSV_COLUMNS = {"Max Hand Speed": "hand_speed", "Backswing Length": "backswing_clock",
+                "Wrist Rotation (top)": "wrist_top_deg", "Wrist Rotation": "wrist_impact_deg",
+                "Hand Plane (back)": "plane_backswing_deg", "Hand Plane (down)": "plane_downswing_deg",
+                "Hand Transition": "plane_transition_deg", "Tempo": "tempo_ratio",
+                "Backswing Time": "backswing_s", "Downswing Time": "downswing_s"}
+_ROUND = {"backswing_clock": 2, "tempo_ratio": 2, "backswing_s": 2, "downswing_s": 2}
+
+
+def _csv_number(key: str, raw: str) -> float | None:
+    raw = (raw or "").strip()
+    try:
+        if key == "backswing_clock":
+            hours, _, minutes = raw.partition(":")
+            return int(hours) + int(minutes or 0) / 60
+        return float(raw)
+    except ValueError:
+        return None
+
+
+def from_csv(text: str) -> list[dict[str, Any]]:
+    """Rows for range_entries from the Garmin Golf app's "Driving Range" CSV export: one row
+    per day and club, each number the mean over that club's swings. [] when it is not that file."""
+    lines = text.lstrip("\ufeff").splitlines()
+    if not lines or "Club Type" not in lines[0] or "Max Hand Speed" not in lines[0]:
+        return []
+    header = next(csv.reader([lines[0]]))
+    units = dict(zip(header, next(csv.reader([lines[1]])))) if len(lines) > 1 else {}
+    unit = units.get("Max Hand Speed", "").strip("[] ") or None
+    groups: dict[tuple[date, str], dict[str, list[float]]] = {}
+    for rec in csv.DictReader(io.StringIO("\n".join(lines[2:])), fieldnames=header):
+        try:
+            day = datetime.strptime((rec.get("Date") or "").strip(), "%m/%d/%y %I:%M:%S %p").date()
+        except ValueError:
+            continue
+        club = club_name(rec.get("Club Type") or "unknown")
+        values = groups.setdefault((day, club), {k: [] for k in FIELDS})
+        values["shots"].append(1)
+        for column, key in _CSV_COLUMNS.items():
+            number = _csv_number(key, rec.get(column) or "")
+            lo, hi = LIMITS[key]
+            if number is not None and lo <= number <= hi:
+                values[key].append(number)
+    rows = []
+    for (day, club), values in sorted(groups.items()):
+        row: dict[str, Any] = {"session_date": day, "club": club, "hand_speed_unit": unit,
+                               "notes": CSV_NOTE, "source_text": lines[0][:1000],
+                               "shots": len(values["shots"])}
+        for key in FIELDS[1:]:
+            v = values[key]
+            row[key] = round(sum(v) / len(v), _ROUND.get(key, 1)) if v else None
+        rows.append(row)
+    return rows
