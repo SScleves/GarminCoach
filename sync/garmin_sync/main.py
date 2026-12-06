@@ -14,7 +14,6 @@ import logging
 
 from apscheduler.schedulers.blocking import BlockingScheduler
 from apscheduler.triggers.cron import CronTrigger
-from apscheduler.triggers.interval import IntervalTrigger
 
 from . import config, db
 from .sync import run_scoring, run_sync
@@ -66,9 +65,10 @@ def main() -> int:
         # The laptop sleeps a lot: run a missed job once on wake instead of skipping it.
         job_defaults={"coalesce": True, "misfire_grace_time": None, "max_instances": 1},
     )
-    scheduler.add_job(safe_sync, CronTrigger(hour=7, minute=30), id="daily")
-    scheduler.add_job(safe_sync, IntervalTrigger(hours=3), id="catchup")
-    log.info("Scheduler started: daily 07:30 %s + every 3 hours", config.TZ)
+    # The watch uploads last night's data some time after waking up: look often in the morning.
+    scheduler.add_job(safe_sync, CronTrigger(hour="6-11", minute="*/15"), id="morning")
+    scheduler.add_job(safe_sync, CronTrigger(hour="0-5,12-23", minute=17), id="hourly")
+    log.info("Scheduler started: every 15 min 06-12, hourly otherwise (%s)", config.TZ)
     scheduler.start()
     return 0
 

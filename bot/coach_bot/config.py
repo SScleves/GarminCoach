@@ -24,7 +24,12 @@ CHECKIN_LATEST = time(14, 0)
 
 # ---- coach (Phase 4/5)
 MODEL_COACH = os.environ.get("ANTHROPIC_MODEL_COACH", "claude-sonnet-5-5")
-BRIEF_TIME = time(7, 30)          # the brief goes out after the first sync at or after this time
+# The brief goes out as soon as last night's data has arrived, from BRIEF_TIME on. If the watch
+# has not uploaded by BRIEF_NUDGE the bot says so once; at BRIEF_FALLBACK it sends the brief
+# with whatever there is.
+BRIEF_TIME = time(7, 0)
+BRIEF_NUDGE = time(9, 30)
+BRIEF_FALLBACK = time(13, 30)
 BRIEF_LATEST = time(14, 0)
 WEEKLY_WEEKDAY = 6                # Sunday
 WEEKLY_TIME = time(19, 0)

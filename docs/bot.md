@@ -79,7 +79,7 @@ It starts with eight behaviours: alcohol, late meal, caffeine after 14:00, stres
 
 ### Morning brief
 
-Sent once a day after the first sync that finishes at or after 07:30. At most 6 lines:
+Sent once a day as soon as last night's data has arrived (from 07:00). If it has not arrived by 09:30 the bot asks you to open the Garmin Connect app; at 13:30 it sends the brief without the night. At most 6 lines:
 
 1. Recovery score and band
 2. HRV and resting HR against your usual values

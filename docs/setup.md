@@ -97,7 +97,7 @@ The first start builds two images, creates the database, applies the migrations 
 
 ```
 Sync done: {'daily': ..., 'hrv': ..., 'sleep': ..., 'activities': ...}
-Scheduler started: daily 07:30 Europe/Amsterdam + every 3 hours
+Scheduler started: every 15 min 06-12, hourly otherwise (Europe/Amsterdam)
 ```
 
 ## 7. Lock the bot to your chat

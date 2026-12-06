@@ -23,7 +23,7 @@ Build it in phases. Finish and verify each phase before starting the next. Stop 
 
 **Services (docker-compose.yml):**
 1. `postgres` — Postgres 16, named volume, healthcheck.
-2. `garmin-sync` — Python container. On start: backfill (default 365 days, configurable via `BACKFILL_DAYS`), then run daily at 07:30 Europe/Amsterdam plus every 3 hours (catch-up). Use a simple in-process scheduler (APScheduler), not system cron.
+2. `garmin-sync` — Python container. On start: backfill (default 365 days, configurable via `BACKFILL_DAYS`), then run every 15 minutes 06:00-12:00 Europe/Amsterdam and hourly otherwise. Use a simple in-process scheduler (APScheduler), not system cron.
 3. `grafana` — Grafana OSS on `localhost:3000`, Postgres datasource provisioned, admin password from `.env`.
 
 **Schema (migrations in `db/migrations/`):**
@@ -71,7 +71,7 @@ New service `telegram-bot` (python-telegram-bot, long polling, no webhook, so it
 
 ## Phase 4 — Morning brief (AI coach)
 
-- After the 07:30 sync, the bot sends me a brief on Telegram. Maximum 6 lines: recovery score + band, HRV and RHR vs baseline, sleep, yesterday's strain, the likely cause if recovery is low (using journal tags from the last 2 days), and a concrete suggestion for today's training intensity.
+- As soon as last night's data has arrived, the bot sends me a brief on Telegram. Maximum 6 lines: recovery score + band, HRV and RHR vs baseline, sleep, yesterday's strain, the likely cause if recovery is low (using journal tags from the last 2 days), and a concrete suggestion for today's training intensity.
 - The prompt must only use data in the DB. If data is missing (watch not synced), say so plainly and don't invent anything.
 - `/ask <question>` — answers questions about my data. Give the model read-only SQL access via a fixed set of query functions (tool use), not free SQL.
 - Weekly (Sunday 19:00): patterns found, e.g. alcohol vs next-day HRV, with the number of days behind each claim.

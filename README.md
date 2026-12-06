@@ -8,7 +8,7 @@ It is for one person and runs with Docker Compose on a laptop or home server.
 
 | You get | How |
 | --- | --- |
-| A year of Garmin history in your own Postgres database | `garmin-sync` pulls from Garmin's official Personal API every morning and every 3 hours |
+| A year of Garmin history in your own Postgres database | `garmin-sync` pulls from Garmin's official Personal API every 15 minutes in the morning and hourly after that |
 | Recovery (0–100), strain (0–21) and a load ratio per day | Computed from your own 30-day baselines, not population norms |
 | Dashboards for daily metrics, recovery, golf rounds and driving-range progress | Grafana, provisioned from files in this repo |
 | A journal you write in Telegram | Free text is turned into tags; a morning check-in asks yes/no questions with buttons |
@@ -67,6 +67,8 @@ make logs                   # wait for "Sync done" and "Scheduler started"
 ```
 
 Then open <http://localhost:3001> and send your bot a message.
+
+On my own setup this runs on a NAS; the addresses I use at home and outside are kept in my private notes (repo `media-stack`, file `nas/README.md`).
 
 ## Daily use
 

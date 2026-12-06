@@ -41,7 +41,7 @@ sequenceDiagram
     participant S as garmin-sync
     participant G as Garmin Personal API
     participant D as Postgres
-    Note over S: on start, at 07:30, and every 3 hours
+    Note over S: on start, every 15 min 06:00-12:00, hourly otherwise
     S->>D: take advisory lock, read last stored date
     S->>G: API key -> access token (valid up to 24 h)
     loop daily summaries, HRV, sleep, activities
@@ -98,7 +98,7 @@ sequenceDiagram
     participant D as Postgres
     participant A as Anthropic API
     participant U as You (Telegram)
-    Note over B: every 5 minutes: is it past 07:30,<br/>has a sync finished since 07:30,<br/>and was no brief sent today?
+    Note over B: every 5 minutes: is it past 07:00,<br/>is last night's data in,<br/>and was no brief sent today?
     B->>D: last 14 days of health, scores and journal (read-only)
     Note over B: brief_facts(): today's numbers, yesterday's strain,<br/>journal of the last 2 days, list of what is missing
     B->>A: facts as JSON + rules (Sonnet)
@@ -135,8 +135,8 @@ The model chooses which function to call and with which arguments. It never writ
 
 | Job | Service | When | Catch-up after sleep |
 | --- | --- | --- | --- |
-| Sync + scoring | garmin-sync | Start, 07:30 daily, every 3 hours | Runs once on wake |
-| Morning brief | telegram-bot | First 5-minute tick after a sync that finished at or after 07:30 | Until 14:00, then skipped |
+| Sync + scoring | garmin-sync | Start, every 15 min 06:00-12:00, hourly otherwise | Runs once on wake |
+| Morning brief | telegram-bot | First 5-minute tick after last night's data arrives (nudge 09:30, without the night at 13:30) | Until 14:00, then skipped |
 | Morning check-in | telegram-bot | First tick after `CHECKIN_TIME` | Until 14:00, then skipped |
 | Weekly review | telegram-bot | Sunday from 19:00 | Monday before 12:00 |
 | Key-expiry and stale-sync warning | telegram-bot | Once a day after 09:00 | Next tick |

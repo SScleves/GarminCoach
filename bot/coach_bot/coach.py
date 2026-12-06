@@ -172,12 +172,25 @@ conclude anything, and give the numbers only as a first impression.
 - Meal numbers are rough estimates; say so when you use them.
 - Keep it short: at most 8 lines, plain text, no markdown tables, no emoji.
 - You are a habit coach, not a doctor. For symptoms or medication questions, say to ask a GP.
-- Today's date is given in the question."""
+- Today's date and the state of the Garmin sync are given in the question. If the person asks \
+whether the watch has synced, answer from that.
+- The person may write casually or with typos; answer what they mean."""
+
+
+def sync_status(today: date) -> str:
+    """One line on how fresh the data is, so questions about syncing get a real answer."""
+    rows = queries.get_days(today.isoformat(), today.isoformat())
+    night = any(r.get("hrv_ms") is not None or r.get("sleep_hours") is not None for r in rows)
+    return (f"Last successful Garmin sync: {store.get_state('last_sync_at') or 'never'}. "
+            f"Last night's sleep and HRV are {'in the database' if night else 'not in the database yet'}. "
+            "The server asks Garmin every 15 minutes in the morning and hourly after that; the watch "
+            "itself uploads through the Garmin Connect phone app.")
 
 
 async def ask(question: str, today: date) -> str:
     messages: list[dict[str, Any]] = [{"role": "user", "content":
-                                       f"Today is {today:%A} {today.isoformat()}.\n\n{question}"}]
+                                       f"Today is {today:%A} {today.isoformat()}. {sync_status(today)}"
+                                       f"\n\n{question}"}]
     try:
         for _ in range(8):
             response = await client().messages.create(

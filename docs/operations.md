@@ -82,8 +82,8 @@ After editing `.env`, run `make up`.
 | --- | --- | --- |
 | The bot does not answer at all | `TELEGRAM_ALLOWED_CHAT_ID` is empty or wrong | `make bot-logs`; in setup mode it logs your chat ID. See [setup.md](setup.md#7-lock-the-bot-to-your-chat) |
 | "Saved ... I could not tag it right now" | Anthropic unreachable or out of credit | Check the balance in the Anthropic Console. Entries are retagged automatically every 5 minutes |
-| No morning brief | The machine was asleep past 14:00, or no sync finished after 07:30 | `/brief` sends it on demand; `make logs` shows whether the sync ran |
-| Brief says there is no overnight data | Watch not worn, or the watch has not synced to the Garmin Connect phone app yet | Open the Garmin Connect app, then `make sync` and `/brief` |
+| No morning brief | The machine was off between 07:00 and 14:00 | `/brief` sends it on demand; `make logs` shows whether the sync ran |
+| Brief arrives late, or says there is no overnight data | The brief waits for last night's data. At 09:30 the bot asks you to open the Garmin Connect app; at 13:30 it sends the brief without the night | Open the Garmin Connect app; the brief follows within 15 minutes |
 | Recovery gauge is empty | Same, or fewer than 14 nights of history in 90 days | See [scoring.md](scoring.md#recovery-0100) |
 | Sync log shows 401 or 403 | Garmin key expired or mistyped | Rotate the key (above). The key file must contain only the key |
 | Sync log shows 429 | Garmin rate limit | Nothing; it backs off and retries |

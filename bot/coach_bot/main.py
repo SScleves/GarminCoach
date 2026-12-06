@@ -20,7 +20,7 @@ from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import (Application, CallbackQueryHandler, CommandHandler, ContextTypes,
                           MessageHandler, filters)
 
-from . import coach, config, golf, meals, range as range_mode, store, tagger, vocabulary
+from . import coach, config, golf, meals, queries, range as range_mode, store, tagger, vocabulary
 from .dates import entry_date
 
 log = logging.getLogger("coach_bot")
@@ -77,6 +77,12 @@ async def on_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         return
     if text.lower().startswith("range"):
         await handle_range(update, text)
+        return
+    if "?" in text:
+        # A question is answered, not filed as a journal note.
+        store.log_chat("user", "ask", text)
+        await context.bot.send_chat_action(config.ALLOWED_CHAT_ID, "typing")
+        await say(update, "ask", await coach.ask(text, now_local().date()))
         return
     ts = msg.date.astimezone(config.TZ)
     store.log_chat("user", "journal", text)
@@ -392,17 +398,30 @@ def synced_since(moment: datetime) -> bool:
         return False
 
 
+def overnight_ready(today: date) -> bool:
+    """True once last night's HRV or sleep is in the database."""
+    rows = queries.get_days(today.isoformat(), today.isoformat())
+    return any(r.get("hrv_ms") is not None or r.get("sleep_hours") is not None for r in rows)
+
+
 async def tick_brief(context: ContextTypes.DEFAULT_TYPE) -> None:
-    """Once a day, after the first sync that finished at or after 07:30."""
+    """Once a day, as soon as last night's data is in. The watch often uploads hours after
+    waking up, so the brief waits for it instead of reporting an empty night."""
     now = now_local()
+    today = now.date().isoformat()
     if not config.BRIEF_TIME <= now.time() <= config.BRIEF_LATEST:
         return
-    if store.get_state("brief_sent_for") == now.date().isoformat():
+    if store.get_state("brief_sent_for") == today:
         return
-    if not synced_since(datetime.combine(now.date(), config.BRIEF_TIME, tzinfo=config.TZ)):
-        return
-    store.set_state("brief_sent_for", now.date().isoformat())
-    await send_brief(context)
+    if overnight_ready(now.date()) or now.time() >= config.BRIEF_FALLBACK:
+        store.set_state("brief_sent_for", today)
+        await send_brief(context)
+    elif now.time() >= config.BRIEF_NUDGE and store.get_state("brief_nudged_for") != today:
+        store.set_state("brief_nudged_for", today)
+        text = ("Last night's data has not reached Garmin yet. Open the Garmin Connect app on "
+                "your phone so the watch uploads. Your brief follows by itself within 15 minutes.")
+        await context.bot.send_message(config.ALLOWED_CHAT_ID, text)
+        store.log_chat("bot", "brief", text)
 
 
 async def tick_checkin(context: ContextTypes.DEFAULT_TYPE) -> None:
