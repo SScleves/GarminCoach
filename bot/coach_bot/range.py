@@ -196,10 +196,22 @@ def _csv_number(key: str, raw: str) -> float | None:
     try:
         if key == "backswing_clock":
             hours, _, minutes = raw.partition(":")
-            return int(hours) + int(minutes or 0) / 60
+            # The clock face wraps: a swing past 12:00 is written "1:00", stored as 13.0.
+            return int(hours) + (12 if int(hours) < 6 else 0) + int(minutes or 0) / 60
         return float(raw)
     except ValueError:
         return None
+
+
+def _csv_day(raw: str) -> date | None:
+    """Garmin writes the hour on a 24-hour clock and still adds AM/PM ("13:15:38 PM")."""
+    raw = raw.strip()
+    for text, fmt in ((raw, "%m/%d/%y %I:%M:%S %p"), (raw.rsplit(" ", 1)[0], "%m/%d/%y %H:%M:%S")):
+        try:
+            return datetime.strptime(text, fmt).date()
+        except ValueError:
+            continue
+    return None
 
 
 def from_csv(text: str) -> list[dict[str, Any]]:
@@ -212,15 +224,17 @@ def from_csv(text: str) -> list[dict[str, Any]]:
     units = dict(zip(header, next(csv.reader([lines[1]])))) if len(lines) > 1 else {}
     unit = units.get("Max Hand Speed", "").strip("[] ") or None
     groups: dict[tuple[date, str], dict[str, list[float]]] = {}
-    for rec in csv.DictReader(io.StringIO("\n".join(lines[2:])), fieldnames=header):
-        try:
-            day = datetime.strptime((rec.get("Date") or "").strip(), "%m/%d/%y %I:%M:%S %p").date()
-        except ValueError:
+    # The swing table ends at the first blank line; a second table of wrist samples follows.
+    end = next((i for i in range(2, len(lines)) if not lines[i].strip()), len(lines))
+    for rec in csv.DictReader(io.StringIO("\n".join(lines[2:end])), fieldnames=header):
+        day = _csv_day(rec.get("Date") or "")
+        if day is None:
             continue
         raw_club = (rec.get("Club Type") or "").strip()
-        if not raw_club or re.fullmatch(r"-?\d+(\.\d+)?", raw_club):
+        if re.fullmatch(r"-?\d+(\.\d+)?", raw_club):
             continue  # the file continues with per-swing time samples; those rows carry a number here
-        club = club_name(raw_club)
+        # A swing recorded without a club selected on the watch is kept, not dropped.
+        club = club_name(raw_club) if raw_club else "unknown"
         values = groups.setdefault((day, club), {k: [] for k in FIELDS})
         values["shots"].append(1)
         for column, key in _CSV_COLUMNS.items():

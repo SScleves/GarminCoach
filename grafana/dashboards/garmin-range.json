@@ -1,838 +1,5213 @@
 {
- "uid": "garmin-range",
- "title": "Garmin — Range",
- "tags": [
-  "garmin"
- ],
- "timezone": "Europe/Amsterdam",
- "schemaVersion": 39,
- "version": 1,
- "editable": true,
- "graphTooltip": 1,
- "refresh": "",
- "time": {
-  "from": "now-1y",
-  "to": "now"
- },
- "links": [
-  {
-   "type": "dashboards",
-   "tags": [
+  "uid": "garmin-range",
+  "title": "Garmin — Range",
+  "tags": [
     "garmin"
-   ],
-   "asDropdown": false,
-   "title": "Garmin",
-   "includeVars": false,
-   "keepTime": false
-  }
- ],
- "annotations": {
-  "list": []
- },
- "templating": {
-  "list": [
-   {
-    "name": "club",
-    "label": "Club",
-    "type": "query",
-    "datasource": {
-     "type": "grafana-postgresql-datasource",
-     "uid": "garmin-pg"
-    },
-    "query": "SELECT DISTINCT club FROM range_entries ORDER BY 1",
-    "refresh": 2,
-    "multi": true,
-    "includeAll": true,
-    "current": {
-     "selected": true,
-     "text": [
-      "All"
-     ],
-     "value": [
-      "$__all"
-     ]
-    },
-    "sort": 0,
-    "hide": 0,
-    "options": []
-   }
-  ]
- },
- "panels": [
-  {
-   "id": 1,
-   "type": "stat",
-   "title": "Range sessions",
-   "description": "",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 0,
-    "y": 0,
-    "w": 6,
-    "h": 4
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "table",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT count(DISTINCT session_date) FROM range_entries"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "decimals": 0,
-     "noValue": "–",
-     "color": {
-      "mode": "fixed",
-      "fixedColor": "text"
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "reduceOptions": {
-     "calcs": [
-      "lastNotNull"
-     ],
-     "fields": "",
-     "values": false
-    },
-    "colorMode": "value",
-    "graphMode": "none",
-    "textMode": "value"
-   }
+  ],
+  "timezone": "Europe/Amsterdam",
+  "schemaVersion": 39,
+  "version": 5,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "",
+  "time": {
+    "from": "now-1y",
+    "to": "now"
   },
-  {
-   "id": 2,
-   "type": "stat",
-   "title": "Swings logged",
-   "description": "",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 6,
-    "y": 0,
-    "w": 6,
-    "h": 4
-   },
-   "targets": [
+  "links": [
     {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "table",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT sum(shots) FROM range_entries"
+      "type": "dashboards",
+      "tags": [
+        "garmin"
+      ],
+      "asDropdown": false,
+      "title": "Garmin",
+      "includeVars": false,
+      "keepTime": false
     }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "decimals": 0,
-     "noValue": "–",
-     "color": {
-      "mode": "fixed",
-      "fixedColor": "text"
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "reduceOptions": {
-     "calcs": [
-      "lastNotNull"
-     ],
-     "fields": "",
-     "values": false
-    },
-    "colorMode": "value",
-    "graphMode": "none",
-    "textMode": "value"
-   }
+  ],
+  "annotations": {
+    "list": []
   },
-  {
-   "id": 3,
-   "type": "stat",
-   "title": "Clubs tracked",
-   "description": "",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 12,
-    "y": 0,
-    "w": 6,
-    "h": 4
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "table",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT count(DISTINCT club) FROM range_entries"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "decimals": 0,
-     "noValue": "–",
-     "color": {
-      "mode": "fixed",
-      "fixedColor": "text"
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "reduceOptions": {
-     "calcs": [
-      "lastNotNull"
-     ],
-     "fields": "",
-     "values": false
-    },
-    "colorMode": "value",
-    "graphMode": "none",
-    "textMode": "value"
-   }
-  },
-  {
-   "id": 4,
-   "type": "stat",
-   "title": "Last session",
-   "description": "",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 18,
-    "y": 0,
-    "w": 6,
-    "h": 4
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "table",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT to_char(max(session_date), 'Dy DD Mon YYYY') AS v FROM range_entries"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "decimals": 0,
-     "noValue": "–",
-     "color": {
-      "mode": "fixed",
-      "fixedColor": "text"
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "reduceOptions": {
-     "calcs": [
-      "lastNotNull"
-     ],
-     "fields": "/^v$/",
-     "values": false
-    },
-    "colorMode": "value",
-    "graphMode": "none",
-    "textMode": "value"
-   }
-  },
-  {
-   "id": 5,
-   "type": "timeseries",
-   "title": "Hand speed (peak)",
-   "description": "Peak hand speed per club and session, in the unit your watch shows. Higher means more speed; ideally the peak comes just before impact.",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 0,
-    "y": 4,
-    "w": 12,
-    "h": 9
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "time_series",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(hand_speed) AS value FROM range_entries WHERE hand_speed IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "none",
-     "decimals": 1,
-     "custom": {
-      "drawStyle": "line",
-      "lineWidth": 2,
-      "fillOpacity": 0,
-      "showPoints": "always",
-      "pointSize": 7,
-      "spanNulls": true
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "legend": {
-     "displayMode": "table",
-     "placement": "right",
-     "showLegend": true,
-     "calcs": [
-      "firstNotNull",
-      "lastNotNull"
-     ]
-    },
-    "tooltip": {
-     "mode": "multi",
-     "sort": "none"
-    }
-   }
-  },
-  {
-   "id": 6,
-   "type": "timeseries",
-   "title": "Tempo (backswing : downswing)",
-   "description": "3.0 means the backswing takes three times as long as the downswing. A steady value from session to session matters more than the number itself.",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 12,
-    "y": 4,
-    "w": 12,
-    "h": 9
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "time_series",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(tempo_ratio) AS value FROM range_entries WHERE tempo_ratio IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "none",
-     "decimals": 2,
-     "custom": {
-      "drawStyle": "line",
-      "lineWidth": 2,
-      "fillOpacity": 0,
-      "showPoints": "always",
-      "pointSize": 7,
-      "spanNulls": true
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "legend": {
-     "displayMode": "table",
-     "placement": "right",
-     "showLegend": true,
-     "calcs": [
-      "firstNotNull",
-      "lastNotNull"
-     ]
-    },
-    "tooltip": {
-     "mode": "multi",
-     "sort": "none"
-    }
-   }
-  },
-  {
-   "id": 7,
-   "type": "timeseries",
-   "title": "Backswing length (clock position)",
-   "description": "10.5 means the hands reach 10:30 on a clock face at the top. Consistency per club is the aim.",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 0,
-    "y": 13,
-    "w": 12,
-    "h": 9
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "time_series",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(backswing_clock) AS value FROM range_entries WHERE backswing_clock IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "none",
-     "decimals": 1,
-     "custom": {
-      "drawStyle": "line",
-      "lineWidth": 2,
-      "fillOpacity": 0,
-      "showPoints": "always",
-      "pointSize": 7,
-      "spanNulls": true
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "legend": {
-     "displayMode": "table",
-     "placement": "right",
-     "showLegend": true,
-     "calcs": [
-      "firstNotNull",
-      "lastNotNull"
-     ]
-    },
-    "tooltip": {
-     "mode": "multi",
-     "sort": "none"
-    }
-   }
-  },
-  {
-   "id": 8,
-   "type": "timeseries",
-   "title": "Swing plane: transition angle",
-   "description": "Angle between the backswing plane and the downswing plane.",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 12,
-    "y": 13,
-    "w": 12,
-    "h": 9
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "time_series",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(plane_transition_deg) AS value FROM range_entries WHERE plane_transition_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "degree",
-     "decimals": 1,
-     "custom": {
-      "drawStyle": "line",
-      "lineWidth": 2,
-      "fillOpacity": 0,
-      "showPoints": "always",
-      "pointSize": 7,
-      "spanNulls": true
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "legend": {
-     "displayMode": "table",
-     "placement": "right",
-     "showLegend": true,
-     "calcs": [
-      "firstNotNull",
-      "lastNotNull"
-     ]
-    },
-    "tooltip": {
-     "mode": "multi",
-     "sort": "none"
-    }
-   }
-  },
-  {
-   "id": 9,
-   "type": "timeseries",
-   "title": "Swing plane: backswing",
-   "description": "Angle of the hand path to the ground during the backswing.",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 0,
-    "y": 22,
-    "w": 12,
-    "h": 9
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "time_series",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(plane_backswing_deg) AS value FROM range_entries WHERE plane_backswing_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "degree",
-     "decimals": 1,
-     "custom": {
-      "drawStyle": "line",
-      "lineWidth": 2,
-      "fillOpacity": 0,
-      "showPoints": "always",
-      "pointSize": 7,
-      "spanNulls": true
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "legend": {
-     "displayMode": "table",
-     "placement": "right",
-     "showLegend": true,
-     "calcs": [
-      "firstNotNull",
-      "lastNotNull"
-     ]
-    },
-    "tooltip": {
-     "mode": "multi",
-     "sort": "none"
-    }
-   }
-  },
-  {
-   "id": 10,
-   "type": "timeseries",
-   "title": "Swing plane: downswing",
-   "description": "Angle of the hand path to the ground during the downswing.",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 12,
-    "y": 22,
-    "w": 12,
-    "h": 9
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "time_series",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(plane_downswing_deg) AS value FROM range_entries WHERE plane_downswing_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "degree",
-     "decimals": 1,
-     "custom": {
-      "drawStyle": "line",
-      "lineWidth": 2,
-      "fillOpacity": 0,
-      "showPoints": "always",
-      "pointSize": 7,
-      "spanNulls": true
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "legend": {
-     "displayMode": "table",
-     "placement": "right",
-     "showLegend": true,
-     "calcs": [
-      "firstNotNull",
-      "lastNotNull"
-     ]
-    },
-    "tooltip": {
-     "mode": "multi",
-     "sort": "none"
-    }
-   }
-  },
-  {
-   "id": 11,
-   "type": "timeseries",
-   "title": "Wrist rotation at the top",
-   "description": "Lead-wrist rotation at the top of the backswing.",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 0,
-    "y": 31,
-    "w": 12,
-    "h": 9
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "time_series",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(wrist_top_deg) AS value FROM range_entries WHERE wrist_top_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "degree",
-     "decimals": 1,
-     "custom": {
-      "drawStyle": "line",
-      "lineWidth": 2,
-      "fillOpacity": 0,
-      "showPoints": "always",
-      "pointSize": 7,
-      "spanNulls": true
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "legend": {
-     "displayMode": "table",
-     "placement": "right",
-     "showLegend": true,
-     "calcs": [
-      "firstNotNull",
-      "lastNotNull"
-     ]
-    },
-    "tooltip": {
-     "mode": "multi",
-     "sort": "none"
-    }
-   }
-  },
-  {
-   "id": 12,
-   "type": "timeseries",
-   "title": "Wrist rotation at impact",
-   "description": "Lead-wrist rotation at impact. Compare with the top to see over- or under-rotation.",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 12,
-    "y": 31,
-    "w": 12,
-    "h": 9
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "time_series",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(wrist_impact_deg) AS value FROM range_entries WHERE wrist_impact_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "unit": "degree",
-     "decimals": 1,
-     "custom": {
-      "drawStyle": "line",
-      "lineWidth": 2,
-      "fillOpacity": 0,
-      "showPoints": "always",
-      "pointSize": 7,
-      "spanNulls": true
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "legend": {
-     "displayMode": "table",
-     "placement": "right",
-     "showLegend": true,
-     "calcs": [
-      "firstNotNull",
-      "lastNotNull"
-     ]
-    },
-    "tooltip": {
-     "mode": "multi",
-     "sort": "none"
-    }
-   }
-  },
-  {
-   "id": 13,
-   "type": "table",
-   "title": "First session against latest, per club",
-   "description": "Change in each metric between the first and the most recent session in which it was logged.",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 0,
-    "y": 40,
-    "w": 24,
-    "h": 8
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "table",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "WITH s AS (SELECT session_date, club, avg(hand_speed) hs, avg(tempo_ratio) tr, avg(backswing_clock) bc, avg(plane_transition_deg) pt\n           FROM range_entries WHERE club IN (${club:sqlstring}) GROUP BY session_date, club)\nSELECT club AS \"Club\", count(*) AS \"Sessions\",\n  round(((array_agg(hs ORDER BY session_date DESC) FILTER (WHERE hs IS NOT NULL))[1] - (array_agg(hs ORDER BY session_date) FILTER (WHERE hs IS NOT NULL))[1])::numeric, 1) AS \"Hand speed change\",\n  round(((array_agg(tr ORDER BY session_date DESC) FILTER (WHERE tr IS NOT NULL))[1] - (array_agg(tr ORDER BY session_date) FILTER (WHERE tr IS NOT NULL))[1])::numeric, 2) AS \"Tempo change\",\n  round(((array_agg(bc ORDER BY session_date DESC) FILTER (WHERE bc IS NOT NULL))[1] - (array_agg(bc ORDER BY session_date) FILTER (WHERE bc IS NOT NULL))[1])::numeric, 2) AS \"Backswing change (clock hours)\",\n  round(((array_agg(pt ORDER BY session_date DESC) FILTER (WHERE pt IS NOT NULL))[1] - (array_agg(pt ORDER BY session_date) FILTER (WHERE pt IS NOT NULL))[1])::numeric, 1) AS \"Transition angle change\"\nFROM s GROUP BY club ORDER BY club"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "custom": {
-      "align": "left"
-     }
-    },
-    "overrides": []
-   },
-   "options": {
-    "showHeader": true,
-    "cellHeight": "sm"
-   }
-  },
-  {
-   "id": 14,
-   "type": "table",
-   "title": "Sessions",
-   "description": "",
-   "datasource": {
-    "type": "grafana-postgresql-datasource",
-    "uid": "garmin-pg"
-   },
-   "gridPos": {
-    "x": 0,
-    "y": 48,
-    "w": 24,
-    "h": 10
-   },
-   "targets": [
-    {
-     "datasource": {
-      "type": "grafana-postgresql-datasource",
-      "uid": "garmin-pg"
-     },
-     "refId": "A",
-     "format": "table",
-     "rawQuery": true,
-     "editorMode": "code",
-     "rawSql": "SELECT session_date AS \"Date\", club AS \"Club\", shots AS \"Shots\", hand_speed AS \"Hand speed\", hand_speed_unit AS \"Unit\",\n  backswing_clock AS \"Backswing (clock)\", tempo_ratio AS \"Tempo\", plane_backswing_deg AS \"Plane back\", plane_downswing_deg AS \"Plane down\",\n  plane_transition_deg AS \"Transition\", wrist_top_deg AS \"Wrist top\", wrist_impact_deg AS \"Wrist impact\", notes AS \"Notes\"\nFROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date ORDER BY session_date DESC, club"
-    }
-   ],
-   "fieldConfig": {
-    "defaults": {
-     "custom": {
-      "align": "left"
-     }
-    },
-    "overrides": [
-     {
-      "matcher": {
-       "id": "byName",
-       "options": "Date"
-      },
-      "properties": [
-       {
-        "id": "unit",
-        "value": "time:YYYY-MM-DD"
-       }
-      ]
-     }
+  "templating": {
+    "list": [
+      {
+        "name": "club",
+        "label": "Club",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "garmin-pg"
+        },
+        "query": "SELECT DISTINCT club FROM range_entries ORDER BY 1",
+        "refresh": 2,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "sort": 0,
+        "hide": 0,
+        "options": []
+      }
     ]
-   },
-   "options": {
-    "showHeader": true,
-    "cellHeight": "sm"
-   }
-  }
- ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Range sessions",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(DISTINCT session_date) FROM range_entries"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "noValue": "–",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Swings logged",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT sum(shots) FROM range_entries"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "noValue": "–",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Clubs tracked",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(DISTINCT club) FROM range_entries"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "noValue": "–",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Last session",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 3
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT to_char(max(session_date), 'Dy DD Mon YYYY') AS v FROM range_entries"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "noValue": "–",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^v$/",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 5,
+      "type": "row",
+      "title": "Coach's read, latest session",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 3,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Tempo",
+      "description": "Backswing time divided by downswing time. Green 2.8–3.2 (target 3.0), yellow within 0.4 of the band, red further out.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH last AS (SELECT max(session_date) AS d FROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date)\nSELECT club, round((avg(tempo_ratio))::numeric, 2) AS value\nFROM range_entries, last WHERE session_date = last.d AND club IN (${club:sqlstring}) GROUP BY club ORDER BY club"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 2,
+          "noValue": "–",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#E02F44",
+                "value": null
+              },
+              {
+                "color": "#E0B400",
+                "value": 2.4
+              },
+              {
+                "color": "#56A64B",
+                "value": 2.8
+              },
+              {
+                "color": "#E0B400",
+                "value": 3.2001
+              },
+              {
+                "color": "#E02F44",
+                "value": 3.6001
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^value$/",
+          "values": true
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Backswing time to aim for",
+      "description": "Three times your own downswing time: the backswing that would give you a 3.0 tempo without changing the downswing.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 4,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH last AS (SELECT max(session_date) AS d FROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date)\nSELECT club, round((3 * avg(downswing_s))::numeric, 2) AS value\nFROM range_entries, last WHERE session_date = last.d AND club IN (${club:sqlstring}) GROUP BY club ORDER BY club"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "noValue": "–",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#3274D9",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^value$/",
+          "values": true
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 8,
+      "type": "stat",
+      "title": "Transition",
+      "description": "Backswing plane minus downswing plane. Green: the downswing is flatter than the backswing. Yellow: it is steeper (the over-the-top pattern).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH last AS (SELECT max(session_date) AS d FROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date)\nSELECT club, round((avg(plane_transition_deg))::numeric, 1) AS value\nFROM range_entries, last WHERE session_date = last.d AND club IN (${club:sqlstring}) GROUP BY club ORDER BY club"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "degree",
+          "decimals": 1,
+          "noValue": "–",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#E0B400",
+                "value": null
+              },
+              {
+                "color": "#56A64B",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^value$/",
+          "values": true
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "orientation": "auto",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "What each number says",
+      "description": "Latest session in the selected time range. Only tempo has a published target (3.0, from studies of professionals). Everything else is judged against your own earlier sessions: blue = first measurement, green = steady or better, yellow = changed.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 14
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH last AS (SELECT max(session_date) AS d FROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date),\nagg AS (SELECT session_date, club, avg(hand_speed) hs, max(hand_speed_unit) u, avg(tempo_ratio) tr, avg(backswing_s) bs, avg(downswing_s) ds,\n               avg(backswing_clock) bc, avg(plane_backswing_deg) pb, avg(plane_downswing_deg) pd, avg(plane_transition_deg) pt,\n               avg(wrist_top_deg) wt, avg(wrist_impact_deg) wi\n        FROM range_entries WHERE club IN (${club:sqlstring}) GROUP BY session_date, club),\nr AS (SELECT agg.* FROM agg, last WHERE session_date = last.d),\np AS (SELECT club, avg(hs) hs, avg(bc) bc, avg(pb) pb, avg(pd) pd, avg(wt) wt, avg(wi) wi FROM agg, last WHERE session_date < last.d GROUP BY club)\nSELECT r.club AS \"Club\", v.metric AS \"Metric\", v.you AS \"You\", v.target AS \"Aim for\", v.verdict AS \"Verdict\", v.note AS \"What it means\"\nFROM r LEFT JOIN p USING (club) CROSS JOIN LATERAL (VALUES\n  (1, 'Tempo', round(r.tr::numeric, 2) || ' : 1', '3.0 : 1 (2.8–3.2)', CASE WHEN r.tr BETWEEN 2.8 AND 3.2 THEN 'On target' WHEN r.tr BETWEEN 2.4 AND 3.6 THEN 'Close' ELSE 'Work on' END,\n      CASE WHEN r.tr > 3.2 THEN 'Backswing is slow for your downswing. With a ' || round(r.ds::numeric, 2) || ' s downswing, a backswing near ' || round((3 * r.ds)::numeric, 2) || ' s gives 3 : 1.'\n           WHEN r.tr < 2.8 THEN 'Backswing is rushed, or the downswing is slow. A smoother takeaway of about ' || round((3 * r.ds)::numeric, 2) || ' s gives 3 : 1.'\n           ELSE 'In the band nearly all good players swing in.' END),\n  (2, 'Backswing time', round(r.bs::numeric, 2) || ' s', round((3 * r.ds)::numeric, 2) || ' s', CASE WHEN r.tr BETWEEN 2.8 AND 3.2 THEN 'On target' WHEN r.tr BETWEEN 2.4 AND 3.6 THEN 'Close' ELSE 'Work on' END,\n      'Target is three times your own downswing. Garmin''s examples of 3 : 1 run from 0.7 s to 1.2 s.'),\n  (3, 'Downswing time', round(r.ds::numeric, 2) || ' s', '0.23–0.40 s', CASE WHEN r.ds BETWEEN 0.23 AND 0.40 THEN 'On target' ELSE 'Close' END,\n      'Top of the swing to impact. Shorter with the same control means more speed.'),\n  (4, 'Hand speed (peak)', round(r.hs::numeric, 1) || coalesce(' ' || r.u, ''), 'Rising over the weeks',\n      CASE WHEN p.hs IS NULL THEN 'Baseline set' WHEN r.hs >= p.hs * 1.02 THEN 'Up' WHEN r.hs <= p.hs * 0.95 THEN 'Down' ELSE 'Steady' END,\n      CASE WHEN p.hs IS NULL THEN 'First session with this club. ' ELSE 'Earlier sessions: ' || round(p.hs::numeric, 1) || '. ' END || 'No universal number: it depends on the club and on you. The peak should come just before impact.'),\n  (5, 'Backswing length', (floor(r.bc)::int - CASE WHEN r.bc >= 13 THEN 12 ELSE 0 END) || ':' || lpad(round((r.bc - floor(r.bc)) * 60)::int::text, 2, '0'), 'Same every session', CASE WHEN p.bc IS NULL THEN 'Baseline set' WHEN abs(r.bc - p.bc) <= 0.25 THEN 'Steady' ELSE 'Changed' END,\n      CASE WHEN p.bc IS NULL THEN 'First session with this club. ' ELSE 'Earlier sessions: ' || round(p.bc::numeric, 2) || ' h. ' END || 'Where the swing turns round at the top, on a clock face. Later = longer swing. Steady means within 15 minutes.'),\n  (6, 'Transition', round(r.pt::numeric, 1) || '°', 'Above 0°', CASE WHEN r.pt >= 0 THEN 'On target' ELSE 'Work on' END,\n      CASE WHEN r.pt >= 0 THEN 'Your downswing is flatter than your backswing: the hands drop into the slot.' ELSE 'Your downswing is steeper than your backswing: the over-the-top move that causes pulls and slices.' END),\n  (7, 'Plane, backswing', round(r.pb::numeric, 1) || '°', 'Same every session', CASE WHEN p.pb IS NULL THEN 'Baseline set' WHEN abs(r.pb - p.pb) <= 3 THEN 'Steady' ELSE 'Changed' END,\n      CASE WHEN p.pb IS NULL THEN 'First session with this club. ' ELSE 'Earlier sessions: ' || round(p.pb::numeric, 1) || '°. ' END || 'Angle of the hand path to the ground going back. Longer clubs normally swing flatter. Steady means within 3°.'),\n  (8, 'Plane, downswing', round(r.pd::numeric, 1) || '°', 'Same every session', CASE WHEN p.pd IS NULL THEN 'Baseline set' WHEN abs(r.pd - p.pd) <= 3 THEN 'Steady' ELSE 'Changed' END,\n      CASE WHEN p.pd IS NULL THEN 'First session with this club. ' ELSE 'Earlier sessions: ' || round(p.pd::numeric, 1) || '°. ' END || 'Angle of the hand path coming down. This is the one that decides the strike. Steady means within 3°.'),\n  (9, 'Wrist rotation, top', round(r.wt::numeric, 1) || '°', 'Same every session', CASE WHEN p.wt IS NULL THEN 'Baseline set' WHEN abs(r.wt - p.wt) <= 8 THEN 'Steady' ELSE 'Changed' END,\n      CASE WHEN p.wt IS NULL THEN 'First session with this club. ' ELSE 'Earlier sessions: ' || round(p.wt::numeric, 1) || '°. ' END || 'How far the lead wrist has turned from address at the top. Steady means within 8°.'),\n  (10, 'Wrist rotation, impact', round(r.wi::numeric, 1) || '°', 'Same every session', CASE WHEN p.wi IS NULL THEN 'Baseline set' WHEN abs(r.wi - p.wi) <= 8 THEN 'Steady' ELSE 'Changed' END,\n      CASE WHEN p.wi IS NULL THEN 'First session with this club. ' ELSE 'Earlier sessions: ' || round(p.wi::numeric, 1) || '°. ' END || 'Turn of the lead wrist at impact against address; it sets the clubface. Note the value on your straight shots and repeat it.')\n) AS v(ord, metric, you, target, verdict, note)\nORDER BY r.club, v.ord"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto",
+              "wrapText": true
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Verdict"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "On target": {
+                        "color": "#56A64B",
+                        "index": 0
+                      },
+                      "Steady": {
+                        "color": "#56A64B",
+                        "index": 1
+                      },
+                      "Up": {
+                        "color": "#56A64B",
+                        "index": 2
+                      },
+                      "Close": {
+                        "color": "#E0B400",
+                        "index": 3
+                      },
+                      "Changed": {
+                        "color": "#E0B400",
+                        "index": 4
+                      },
+                      "Down": {
+                        "color": "#E0B400",
+                        "index": 5
+                      },
+                      "Work on": {
+                        "color": "#E02F44",
+                        "index": 6
+                      },
+                      "Baseline set": {
+                        "color": "#3274D9",
+                        "index": 7
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Club"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "driver": {
+                        "color": "#E24D42",
+                        "index": 0
+                      },
+                      "3w": {
+                        "color": "#EF843C",
+                        "index": 1
+                      },
+                      "5w": {
+                        "color": "#EAB839",
+                        "index": 2
+                      },
+                      "7w": {
+                        "color": "#F2CC0C",
+                        "index": 3
+                      },
+                      "3h": {
+                        "color": "#0A9396",
+                        "index": 4
+                      },
+                      "4h": {
+                        "color": "#56A64B",
+                        "index": 5
+                      },
+                      "5h": {
+                        "color": "#37872D",
+                        "index": 6
+                      },
+                      "3i": {
+                        "color": "#C0D8FF",
+                        "index": 7
+                      },
+                      "4i": {
+                        "color": "#6ED0E0",
+                        "index": 8
+                      },
+                      "5i": {
+                        "color": "#1F78C1",
+                        "index": 9
+                      },
+                      "6i": {
+                        "color": "#BA43A9",
+                        "index": 10
+                      },
+                      "7i": {
+                        "color": "#5794F2",
+                        "index": 11
+                      },
+                      "8i": {
+                        "color": "#FF9830",
+                        "index": 12
+                      },
+                      "9i": {
+                        "color": "#73BF69",
+                        "index": 13
+                      },
+                      "pw": {
+                        "color": "#B877D9",
+                        "index": 14
+                      },
+                      "gw": {
+                        "color": "#F2CC0C",
+                        "index": 15
+                      },
+                      "aw": {
+                        "color": "#F2CC0C",
+                        "index": 16
+                      },
+                      "sw": {
+                        "color": "#FF7383",
+                        "index": 17
+                      },
+                      "lw": {
+                        "color": "#8AB8FF",
+                        "index": 18
+                      },
+                      "unknown": {
+                        "color": "#8E8E8E",
+                        "index": 19
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Metric"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "You"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Aim for"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      }
+    },
+    {
+      "id": 10,
+      "type": "text",
+      "title": "What the numbers mean",
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 24,
+        "h": 13
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "\n| Metric | What the watch measures | What to aim for |\n|---|---|---|\n| **Tempo** | Backswing time ÷ downswing time | **3.0** (green band 2.8–3.2). The one number with a real target: nearly all tour swings sit at 3 : 1, whatever their speed. |\n| **Backswing time** | Takeaway to the top, in seconds | **3 × your downswing.** Pros range from about 0.7 s to 1.2 s; the ratio matters, not the length. |\n| **Downswing time** | Top to impact, in seconds | About **0.23–0.40 s**. Shorter with control = more speed. |\n| **Hand speed** | Fastest your hands move in the swing | No universal number. Higher with a longer club; you want it **rising over the weeks** and peaking just before impact. |\n| **Backswing length** | Where the swing turns round at the top, on a clock face (12:00 is longer than 10:30; 1:00 is past the top and longer still) | **The same every time** with a given club. A swing that gets longer usually gets less consistent. |\n| **Plane, backswing / downswing** | Angle of the hand path to the ground (higher = steeper) | No fixed angle, it depends on the club and your build. **Repeatable** is the goal, and longer clubs normally swing flatter. |\n| **Transition** | Backswing plane − downswing plane | **Above 0°**: the downswing drops under the backswing. Below 0° is the over-the-top move behind pulls and slices. |\n| **Wrist rotation, top** | Turn of the lead wrist from address to the top | **Repeatable.** |\n| **Wrist rotation, impact** | Turn of the lead wrist at impact against address; it sets the clubface | **Repeatable.** Too much rotation tends to pull the ball, too little to push it. Note the value on your straight shots: that is your target. |\n\n**Colours.** Green = on target or steady · yellow = close, or changed from your earlier sessions · red = work on this · blue = first measurement, your baseline.\nEach club keeps its own colour in every chart below.\n\n**How to use it.** Fix one thing at a time, starting with whatever is red. Garmin publishes a target only for tempo; for every other metric the useful comparison is you against you, so the dashboard gets sharper with each session you send.\n"
+      }
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Latest session, club by club",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 35,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 12,
+      "type": "table",
+      "title": "All metrics, latest session",
+      "description": "Mean over all swings with each club in the most recent session in the selected time range.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 8,
+        "h": 16
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH last AS (SELECT max(session_date) AS d FROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date),\nr AS (SELECT club, sum(shots) shots, avg(hand_speed) hs, max(hand_speed_unit) u, avg(tempo_ratio) tr, avg(backswing_s) bs, avg(downswing_s) ds,\n             avg(backswing_clock) bc, avg(plane_backswing_deg) pb, avg(plane_downswing_deg) pd, avg(plane_transition_deg) pt,\n             avg(wrist_top_deg) wt, avg(wrist_impact_deg) wi\n      FROM range_entries, last WHERE session_date = last.d AND club IN (${club:sqlstring}) GROUP BY club)\nSELECT v.metric, r.club, v.value\nFROM r CROSS JOIN LATERAL (VALUES\n  (1,  'Swings',                  r.shots::text),\n  (2,  'Hand speed (peak)',       round(r.hs::numeric, 1) || coalesce(' ' || r.u, '')),\n  (3,  'Tempo',                   round(r.tr::numeric, 2) || ' : 1'),\n  (4,  'Backswing time',          round(r.bs::numeric, 2) || ' s'),\n  (5,  'Downswing time',          round(r.ds::numeric, 2) || ' s'),\n  (6,  'Backswing length',        (floor(r.bc)::int - CASE WHEN r.bc >= 13 THEN 12 ELSE 0 END) || ':' || lpad(round((r.bc - floor(r.bc)) * 60)::int::text, 2, '0')),\n  (7,  'Plane, backswing',        round(r.pb::numeric, 1) || '°'),\n  (8,  'Plane, downswing',        round(r.pd::numeric, 1) || '°'),\n  (9,  'Transition (back − down)', round(r.pt::numeric, 1) || '°'),\n  (10, 'Wrist rotation, top',     round(r.wt::numeric, 1) || '°'),\n  (11, 'Wrist rotation, impact',  round(r.wi::numeric, 1) || '°')\n) AS v(ord, metric, value)\nORDER BY v.ord, r.club"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "transformations": [
+        {
+          "id": "groupingToMatrix",
+          "options": {
+            "columnField": "club",
+            "rowField": "metric",
+            "valueField": "value",
+            "emptyValue": "empty"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "metric\\club": "Metric"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "barchart",
+      "title": "Swing timing",
+      "description": "Seconds from takeaway to the top, and from the top to impact.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 36,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH last AS (SELECT max(session_date) AS d FROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date)\nSELECT club AS \"Club\", round(avg(backswing_s)::numeric, 2) AS \"Backswing\", round(avg(downswing_s)::numeric, 2) AS \"Downswing\"\nFROM range_entries, last WHERE session_date = last.d AND club IN (${club:sqlstring}) GROUP BY club ORDER BY club"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "gradientMode": "none"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Backswing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Downswing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Transition"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Top"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Impact"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hand speed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "xField": "Club",
+        "orientation": "auto",
+        "showValue": "always",
+        "groupWidth": 0.7,
+        "barWidth": 0.9,
+        "stacking": "none",
+        "xTickLabelRotation": 0,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "type": "barchart",
+      "title": "Swing plane",
+      "description": "Hand-path angle to the ground. A downswing a few degrees flatter than the backswing means the hands drop into the slot rather than coming over the top.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 36,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH last AS (SELECT max(session_date) AS d FROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date)\nSELECT club AS \"Club\", round(avg(plane_backswing_deg)::numeric, 1) AS \"Backswing\", round(avg(plane_downswing_deg)::numeric, 1) AS \"Downswing\", round(avg(plane_transition_deg)::numeric, 1) AS \"Transition\"\nFROM range_entries, last WHERE session_date = last.d AND club IN (${club:sqlstring}) GROUP BY club ORDER BY club"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "degree",
+          "decimals": 1,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "gradientMode": "none"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Backswing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Downswing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Transition"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Top"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Impact"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hand speed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "xField": "Club",
+        "orientation": "auto",
+        "showValue": "always",
+        "groupWidth": 0.7,
+        "barWidth": 0.9,
+        "stacking": "none",
+        "xTickLabelRotation": 0,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "type": "barchart",
+      "title": "Hand speed (peak)",
+      "description": "Peak hand speed in the unit your watch shows. A longer backswing at the same backswing time gives faster hands.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 44,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH last AS (SELECT max(session_date) AS d FROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date)\nSELECT club AS \"Club\", round(avg(hand_speed)::numeric, 1) AS \"Hand speed\"\nFROM range_entries, last WHERE session_date = last.d AND club IN (${club:sqlstring}) GROUP BY club ORDER BY club"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "gradientMode": "none"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Backswing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Downswing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Transition"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Top"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Impact"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hand speed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "xField": "Club",
+        "orientation": "auto",
+        "showValue": "always",
+        "groupWidth": 0.7,
+        "barWidth": 0.9,
+        "stacking": "none",
+        "xTickLabelRotation": 0,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "type": "barchart",
+      "title": "Wrist rotation",
+      "description": "Lead-wrist rotation at the top of the backswing and at impact.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 44,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH last AS (SELECT max(session_date) AS d FROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date)\nSELECT club AS \"Club\", round(avg(wrist_top_deg)::numeric, 1) AS \"Top\", round(avg(wrist_impact_deg)::numeric, 1) AS \"Impact\"\nFROM range_entries, last WHERE session_date = last.d AND club IN (${club:sqlstring}) GROUP BY club ORDER BY club"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "degree",
+          "decimals": 1,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 1,
+            "gradientMode": "none"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Backswing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Downswing"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Transition"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Top"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Impact"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Hand speed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "xField": "Club",
+        "orientation": "auto",
+        "showValue": "always",
+        "groupWidth": 0.7,
+        "barWidth": 0.9,
+        "stacking": "none",
+        "xTickLabelRotation": 0,
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "type": "row",
+      "title": "Speed and rhythm over time",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 52,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "Hand speed (peak)",
+      "description": "Peak hand speed per club and session, in the unit your watch shows.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 53,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(hand_speed) AS value FROM range_entries WHERE hand_speed IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "pointSize": 7,
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "driver"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E24D42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EF843C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EAB839"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0A9396"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#37872D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0D8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#6ED0E0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F78C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "6i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#BA43A9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "8i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "9i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF7383"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8AB8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unknown"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8E8E8E"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "calcs": [
+            "firstNotNull",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "type": "timeseries",
+      "title": "Tempo (backswing : downswing)",
+      "description": "Green band: 2.8 to 3.2, around the classic 3:1. A steady value from session to session matters more than the exact number.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 53,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(tempo_ratio) AS value FROM range_entries WHERE tempo_ratio IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "pointSize": 7,
+            "spanNulls": true,
+            "thresholdsStyle": {
+              "mode": "area"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 2.8
+              },
+              {
+                "color": "transparent",
+                "value": 3.2
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "driver"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E24D42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EF843C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EAB839"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0A9396"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#37872D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0D8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#6ED0E0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F78C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "6i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#BA43A9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "8i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "9i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF7383"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8AB8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unknown"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8E8E8E"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "calcs": [
+            "firstNotNull",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "type": "timeseries",
+      "title": "Backswing time",
+      "description": "Seconds from takeaway to the top. This is what moves the tempo ratio most.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 61,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(backswing_s) AS value FROM range_entries WHERE backswing_s IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "pointSize": 7,
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "driver"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E24D42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EF843C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EAB839"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0A9396"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#37872D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0D8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#6ED0E0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F78C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "6i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#BA43A9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "8i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "9i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF7383"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8AB8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unknown"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8E8E8E"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "calcs": [
+            "firstNotNull",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "type": "timeseries",
+      "title": "Downswing time",
+      "description": "Seconds from the top to impact.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 61,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(downswing_s) AS value FROM range_entries WHERE downswing_s IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "pointSize": 7,
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "driver"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E24D42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EF843C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EAB839"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0A9396"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#37872D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0D8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#6ED0E0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F78C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "6i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#BA43A9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "8i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "9i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF7383"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8AB8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unknown"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8E8E8E"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "calcs": [
+            "firstNotNull",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 22,
+      "type": "row",
+      "title": "Backswing and swing plane over time",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 69,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 23,
+      "type": "timeseries",
+      "title": "Backswing length (clock position)",
+      "description": "12.0 = 12 o'clock, 11.5 = 11:30, 13.0 = 1 o'clock (past the top). Consistency per club is the aim.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 70,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(backswing_clock) AS value FROM range_entries WHERE backswing_clock IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "pointSize": 7,
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "driver"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E24D42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EF843C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EAB839"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0A9396"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#37872D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0D8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#6ED0E0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F78C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "6i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#BA43A9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "8i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "9i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF7383"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8AB8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unknown"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8E8E8E"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "calcs": [
+            "firstNotNull",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "type": "timeseries",
+      "title": "Swing plane: transition",
+      "description": "Backswing plane minus downswing plane. Positive = the downswing is flatter than the backswing.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 70,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(plane_transition_deg) AS value FROM range_entries WHERE plane_transition_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "degree",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "pointSize": 7,
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "driver"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E24D42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EF843C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EAB839"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0A9396"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#37872D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0D8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#6ED0E0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F78C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "6i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#BA43A9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "8i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "9i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF7383"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8AB8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unknown"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8E8E8E"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "calcs": [
+            "firstNotNull",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 25,
+      "type": "timeseries",
+      "title": "Swing plane: backswing",
+      "description": "Angle of the hand path to the ground during the backswing.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 78,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(plane_backswing_deg) AS value FROM range_entries WHERE plane_backswing_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "degree",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "pointSize": 7,
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "driver"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E24D42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EF843C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EAB839"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0A9396"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#37872D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0D8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#6ED0E0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F78C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "6i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#BA43A9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "8i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "9i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF7383"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8AB8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unknown"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8E8E8E"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "calcs": [
+            "firstNotNull",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "type": "timeseries",
+      "title": "Swing plane: downswing",
+      "description": "Angle of the hand path to the ground during the downswing.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 78,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(plane_downswing_deg) AS value FROM range_entries WHERE plane_downswing_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "degree",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "pointSize": 7,
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "driver"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E24D42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EF843C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EAB839"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0A9396"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#37872D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0D8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#6ED0E0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F78C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "6i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#BA43A9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "8i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "9i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF7383"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8AB8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unknown"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8E8E8E"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "calcs": [
+            "firstNotNull",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 27,
+      "type": "row",
+      "title": "Wrist rotation over time",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 86,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 28,
+      "type": "timeseries",
+      "title": "Wrist rotation at the top",
+      "description": "Lead-wrist rotation at the top of the backswing.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 87,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(wrist_top_deg) AS value FROM range_entries WHERE wrist_top_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "degree",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "pointSize": 7,
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "driver"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E24D42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EF843C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EAB839"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0A9396"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#37872D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0D8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#6ED0E0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F78C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "6i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#BA43A9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "8i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "9i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF7383"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8AB8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unknown"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8E8E8E"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "calcs": [
+            "firstNotNull",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 29,
+      "type": "timeseries",
+      "title": "Wrist rotation at impact",
+      "description": "Lead-wrist rotation at impact. Compare with the top to see over- or under-rotation.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 87,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (session_date::timestamp AT TIME ZONE 'Europe/Amsterdam') + interval '12 hours' AS time, club AS metric, avg(wrist_impact_deg) AS value FROM range_entries WHERE wrist_impact_deg IS NOT NULL AND club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date GROUP BY session_date, club ORDER BY session_date"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "degree",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "pointSize": 7,
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "driver"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#E24D42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EF843C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#EAB839"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7w"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#0A9396"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#56A64B"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5h"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#37872D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0D8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#6ED0E0"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#1F78C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "6i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#BA43A9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "7i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5794F2"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "8i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "9i"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#73BF69"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B877D9"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "gw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "aw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F2CC0C"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "sw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF7383"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lw"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8AB8FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unknown"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#8E8E8E"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "calcs": [
+            "firstNotNull",
+            "lastNotNull"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 30,
+      "type": "row",
+      "title": "Progress and history",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 95,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 31,
+      "type": "table",
+      "title": "First session against latest, per club",
+      "description": "Change in each metric between the first and the most recent session in which it was logged.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 96,
+        "w": 24,
+        "h": 6
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH s AS (SELECT session_date, club, avg(hand_speed) hs, avg(tempo_ratio) tr, avg(backswing_s) bs, avg(downswing_s) ds, avg(backswing_clock) bc,\n                  avg(plane_backswing_deg) pb, avg(plane_downswing_deg) pd, avg(plane_transition_deg) pt, avg(wrist_top_deg) wt, avg(wrist_impact_deg) wi\n           FROM range_entries WHERE club IN (${club:sqlstring}) GROUP BY session_date, club)\nSELECT club AS \"Club\", count(*) AS \"Sessions\",\n  round(((array_agg(hs ORDER BY session_date DESC) FILTER (WHERE hs IS NOT NULL))[1] - (array_agg(hs ORDER BY session_date) FILTER (WHERE hs IS NOT NULL))[1])::numeric, 1) AS \"Hand speed\",\n  round(((array_agg(tr ORDER BY session_date DESC) FILTER (WHERE tr IS NOT NULL))[1] - (array_agg(tr ORDER BY session_date) FILTER (WHERE tr IS NOT NULL))[1])::numeric, 2) AS \"Tempo\",\n  round(((array_agg(bs ORDER BY session_date DESC) FILTER (WHERE bs IS NOT NULL))[1] - (array_agg(bs ORDER BY session_date) FILTER (WHERE bs IS NOT NULL))[1])::numeric, 2) AS \"Backswing s\",\n  round(((array_agg(ds ORDER BY session_date DESC) FILTER (WHERE ds IS NOT NULL))[1] - (array_agg(ds ORDER BY session_date) FILTER (WHERE ds IS NOT NULL))[1])::numeric, 2) AS \"Downswing s\",\n  round(((array_agg(bc ORDER BY session_date DESC) FILTER (WHERE bc IS NOT NULL))[1] - (array_agg(bc ORDER BY session_date) FILTER (WHERE bc IS NOT NULL))[1])::numeric, 2) AS \"Backswing (clock h)\",\n  round(((array_agg(pb ORDER BY session_date DESC) FILTER (WHERE pb IS NOT NULL))[1] - (array_agg(pb ORDER BY session_date) FILTER (WHERE pb IS NOT NULL))[1])::numeric, 1) AS \"Plane back °\",\n  round(((array_agg(pd ORDER BY session_date DESC) FILTER (WHERE pd IS NOT NULL))[1] - (array_agg(pd ORDER BY session_date) FILTER (WHERE pd IS NOT NULL))[1])::numeric, 1) AS \"Plane down °\",\n  round(((array_agg(pt ORDER BY session_date DESC) FILTER (WHERE pt IS NOT NULL))[1] - (array_agg(pt ORDER BY session_date) FILTER (WHERE pt IS NOT NULL))[1])::numeric, 1) AS \"Transition °\",\n  round(((array_agg(wt ORDER BY session_date DESC) FILTER (WHERE wt IS NOT NULL))[1] - (array_agg(wt ORDER BY session_date) FILTER (WHERE wt IS NOT NULL))[1])::numeric, 1) AS \"Wrist top °\",\n  round(((array_agg(wi ORDER BY session_date DESC) FILTER (WHERE wi IS NOT NULL))[1] - (array_agg(wi ORDER BY session_date) FILTER (WHERE wi IS NOT NULL))[1])::numeric, 1) AS \"Wrist impact °\"\nFROM s GROUP BY club ORDER BY club"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "transformations": []
+    },
+    {
+      "id": 32,
+      "type": "table",
+      "title": "Sessions",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "garmin-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 102,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "garmin-pg"
+          },
+          "refId": "A",
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT session_date AS \"Date\", club AS \"Club\", shots AS \"Shots\", hand_speed AS \"Hand speed\", hand_speed_unit AS \"Unit\",\n  tempo_ratio AS \"Tempo\", backswing_s AS \"Backswing s\", downswing_s AS \"Downswing s\", backswing_clock AS \"Backswing (clock)\",\n  plane_backswing_deg AS \"Plane back\", plane_downswing_deg AS \"Plane down\", plane_transition_deg AS \"Transition\",\n  wrist_top_deg AS \"Wrist top\", wrist_impact_deg AS \"Wrist impact\", notes AS \"Notes\"\nFROM range_entries WHERE club IN (${club:sqlstring}) AND session_date BETWEEN $__timeFrom()::date AND $__timeTo()::date ORDER BY session_date DESC, club"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Date"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "transformations": []
+    }
+  ]
 }

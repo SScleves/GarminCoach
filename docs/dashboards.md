@@ -53,18 +53,24 @@ Default range: 1 year. Address: `/d/garmin-golf`. Fills up as you log rounds wit
 
 ## Garmin — Range
 
-Default range: 1 year. Address: `/d/garmin-range`. Fills up as you log sessions with `/range`. The **Club** selector at the top chooses which clubs are drawn; every chart has one line per club, with the first and latest value in the legend.
+Default range: 1 year. Address: `/d/garmin-range`. Fills up as you log sessions with `/range` or the Garmin Golf CSV. The **Club** selector at the top chooses which clubs are drawn. Every stored metric appears in the latest-session section, in a chart over time and in both tables. Each club has a fixed colour. The trend charts have one line per club, with the first and latest value in the legend.
 
-| Panel | Shows |
-| --- | --- |
-| Four tiles | Sessions, swings logged, clubs tracked, date of the last session |
-| Hand speed | Peak hand speed per session |
-| Tempo | Backswing-to-downswing ratio. A steady value matters more than the number |
-| Backswing length | Clock position at the top (10.5 = 10:30) |
-| Swing plane | Transition angle, backswing angle and downswing angle, in three charts |
-| Wrist rotation | At the top and at impact |
-| First session against latest | Change per club in hand speed, tempo, backswing length and transition angle |
-| Sessions | Every stored row |
+| Section | Panel | Shows |
+| --- | --- | --- |
+| Top | Four tiles | Sessions, swings logged, clubs tracked, date of the last session |
+| Coach's read, latest session | Three tile groups | Per club: tempo (green 2.8–3.2), the backswing time that would give 3.0, and the transition angle (green above 0°) |
+| | What each number says | Per club and metric: your value, what to aim for, a coloured verdict and a one-line explanation. Tempo has a fixed target; the other metrics are compared with your earlier sessions (blue = first measurement, green = steady, yellow = changed, red = work on) |
+| | What the numbers mean | Fixed text: definition and target for each metric |
+| Latest session, club by club | All metrics | One row per metric, one column per club, for the most recent session in the time range |
+| | Swing timing | Backswing and downswing seconds per club |
+| | Swing plane | Backswing, downswing and transition angle per club |
+| | Hand speed | Peak hand speed per club |
+| | Wrist rotation | At the top and at impact per club |
+| Speed and rhythm over time | Hand speed, tempo, backswing time, downswing time | Tempo has a green band at 2.8–3.2 |
+| Backswing and swing plane over time | Backswing length, transition, backswing plane, downswing plane | Clock position at the top (11.5 = 11:30); transition = backswing plane minus downswing plane |
+| Wrist rotation over time | At the top, at impact | |
+| Progress and history | First session against latest | Change per club in every metric |
+| | Sessions | Every stored row |
 
 ## Journal marks
 
