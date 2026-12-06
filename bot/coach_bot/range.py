@@ -217,7 +217,10 @@ def from_csv(text: str) -> list[dict[str, Any]]:
             day = datetime.strptime((rec.get("Date") or "").strip(), "%m/%d/%y %I:%M:%S %p").date()
         except ValueError:
             continue
-        club = club_name(rec.get("Club Type") or "unknown")
+        raw_club = (rec.get("Club Type") or "").strip()
+        if not raw_club or re.fullmatch(r"-?\d+(\.\d+)?", raw_club):
+            continue  # the file continues with per-swing time samples; those rows carry a number here
+        club = club_name(raw_club)
         values = groups.setdefault((day, club), {k: [] for k in FIELDS})
         values["shots"].append(1)
         for column, key in _CSV_COLUMNS.items():
