@@ -6,7 +6,7 @@ One service, `telegram-bot`, does the journal, the coach, meals and golf. It ans
 
 | Command | What it does |
 | --- | --- |
-| *(any text)* | Journal entry: saved, tagged, confirmed |
+| *(any text)* | Journal entry: saved, tagged, confirmed. A question, or a message with nothing to log, gets an answer instead |
 | `/checkin` | Yes/no buttons for the tracked behaviours, about yesterday. `/checkin today` asks about today |
 | `/track` | Show the tracked behaviours. `/track add sauna`, `/track remove pet_in_bed` |
 | `/today` | Everything logged for today |
@@ -19,7 +19,7 @@ One service, `telegram-bot`, does the journal, the coach, meals and golf. It ans
 | `/profile` | Show your profile. `/profile <text>` replaces it |
 | `/golf <round>` | Store a golf round. `/golf delete` removes the last one |
 | `/range <numbers per club>` | Store driving-range swing averages. `/range delete` removes the last entry |
-| *(a photo)* | Meal estimate. With the caption "golf": a scorecard. With the caption "range": a range-session screenshot |
+| *(a photo)* | Meal estimate. With the caption "golf": a scorecard. A range-session screenshot is recognised with or without the caption "range" |
 | `/meal <description>` | Meal estimate from text. `/meal delete` removes the last one |
 | `/help` | The command list |
 

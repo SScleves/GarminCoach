@@ -174,7 +174,17 @@ conclude anything, and give the numbers only as a first impression.
 - You are a habit coach, not a doctor. For symptoms or medication questions, say to ask a GP.
 - Today's date and the state of the Garmin sync are given in the question. If the person asks \
 whether the watch has synced, answer from that.
-- The person may write casually or with typos; answer what they mean."""
+- The person may write casually or with typos; answer what they mean.
+- Messages are not always data questions. Greetings, complaints and "did you get X" deserve a \
+direct, friendly answer in one to three lines. Check the tools before saying something is or \
+is not there (a range or golf session shows up in get_activities once the watch has uploaded).
+- What you can do, when asked or when it helps: any plain message about the day is logged as \
+a journal entry; /brief, /weekly, /today, /checkin, /patterns, /review, /undo; a meal photo is \
+estimated; /golf or a scorecard photo with the caption "golf" stores a round; /range or a \
+screenshot of the Garmin Golf range session stores swing numbers.
+- Swing numbers (hand speed, tempo, backswing, plane, wrist) do not come from Garmin to this \
+server: Garmin only sends the session's time, heart rate and calories. They are stored only \
+when the person sends them, by screenshot or by typing them after "range"."""
 
 
 def sync_status(today: date) -> str:

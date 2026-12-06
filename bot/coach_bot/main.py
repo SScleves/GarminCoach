@@ -94,9 +94,14 @@ async def on_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
                   "will try again in a few minutes.")
         return
     summary = tagger.describe(tags)
-    await say(update, "journal", f"Logged for {fmt_day(day)}: {summary}" if summary
-              else f"Saved for {fmt_day(day)} as a note (nothing to tag).")
     skill = tags.get("skill", "none")
+    if not summary and skill == "none":
+        # Nothing to log: the message is talk, not a journal entry. Answer it like a person would.
+        await context.bot.send_chat_action(config.ALLOWED_CHAT_ID, "typing")
+        await say(update, "ask", await coach.ask(text, now_local().date()))
+        return
+    await say(update, "journal", f"Logged for {fmt_day(day)}: {summary}" if summary
+              else f"Saved for {fmt_day(day)} as a note.")
     if skill == "crisis":
         await say(update, "skill:crisis", coach.CRISIS_TEXT)
     elif skill != "none":
@@ -188,8 +193,13 @@ async def on_photo(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await say(update, "meal", "I could not estimate that photo right now. Nothing was saved.")
         return
     if not est.get("is_food") or est.get("kcal") is None:
-        await say(update, "meal", "That does not look like food, so I saved nothing. For a golf "
-                  "scorecard, send the photo with the caption “golf”.")
+        # Not a meal: a screenshot of a range session is stored as one even without a caption.
+        parsed = await range_mode.parse(caption or "range", image)
+        if parsed and range_mode.to_rows(parsed, entry_date(now_local(), config.DAY_CUTOFF_HOUR), caption):
+            await handle_range(update, caption or "range", image)
+            return
+        await say(update, "meal", "That is not a meal and I found no swing numbers in it, so I saved "
+                  "nothing. For a golf scorecard, send the photo with the caption “golf”.")
         return
     day = entry_date(ts, config.DAY_CUTOFF_HOUR)
     store.add_meal(ts, day, "photo", est)
